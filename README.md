@@ -1,61 +1,116 @@
 <div align="center">
-  <img src="images/x-icon/__x-icon.svg" width="88" alt="Portfolio icon">
+  <img src="public/favicon.svg" width="88" alt="Portfolio icon">
 
 # Portfolio
-**Frontend developer portfolio of Igor Malikov — static HTML, CSS and vanilla JS.**
+**Frontend portfolio of Igor Malikov: vanilla TypeScript + Vite, English and Russian, glass UI with light and dark themes.**
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-open-111827?style=for-the-badge)](https://portfolio-sigma-liart-35.vercel.app/)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
+![Resend](https://img.shields.io/badge/Resend-000000?style=flat&logo=resend&logoColor=white)
 
-<img src="docs/screenshots/home-desktop.png" width="720" alt="Portfolio hero section">
+<img src="docs/screenshots/home-desktop.png" width="720" alt="Portfolio home screen">
 </div>
 
 ## About
-A single-page personal portfolio: a short intro, tools, a timeline, downloadable documents and a filterable list of projects (course work, crypto-site landing mockups and multi-page projects). It is built without frameworks or a build step; content is rendered from plain data arrays by small component scripts.
+A single-page personal portfolio: a featured project (Lectern), 23 other projects with screenshot popups, an about section with a timeline, skills and a contact form. It reuses the visual language of my [wishlist](https://github.com/Mea6ea6/wishlist) site: black and white Swiss style, Inter, glass surfaces, popups that fly out of the tapped card with a 3D tilt. There is no UI framework; everything is TypeScript modules built by Vite.
 
 ## Screenshots
 | Desktop | Mobile |
 | --- | --- |
 | <img src="docs/screenshots/home-desktop.png" width="520" alt="Hero, desktop"> | <img src="docs/screenshots/home-mobile.png" width="200" alt="Hero, mobile"> |
 
-<img src="docs/screenshots/portfolio-desktop.png" width="720" alt="Projects section with filters">
+<img src="docs/screenshots/featured-desktop.png" width="720" alt="Featured project block">
+<img src="docs/screenshots/projects-desktop.png" width="720" alt="Project cards with filters">
+<img src="docs/screenshots/popup-desktop.png" width="720" alt="Project popup with a screenshot gallery">
+<img src="docs/screenshots/popup-dark-ru-desktop.png" width="720" alt="Dark theme, Russian language">
+<img src="docs/screenshots/contact-desktop.png" width="720" alt="Skills and contact form">
+<img src="docs/screenshots/popup-mobile.png" width="200" alt="Popup on mobile">
 
 ## Features
-- **Sections:** hero, Dev Tools (skills), About me, Portfolio and a Contacts footer, with anchor navigation.
-- **Projects filter:** All / Multi-page / Landing / Course buttons show or hide project cards with a fade transition (`components/Filter.js`).
-- **Project cards:** rendered from `utils/constants.js` via an HTML `<template>`; each has GitHub and preview links.
-- **Tools:** skill badges (CSS, HTML, JS, React, TypeScript, VS Code, GitHub, Git, Figma, …) rendered from data, each linking to documentation.
-- **Timeline:** education and work history rendered from data (`components/Timeline.js`).
-- **Documents:** an accordion with the resume (download) and course certificates in English and Russian, stored as PDFs in `docs/`.
-- **Copy to clipboard:** the contact button copies the value to the clipboard with a "copied" tooltip (`components/Copy.js`).
-- Responsive layout, dark design with CSS custom properties in `variables/root.css`. There is no theme switcher.
+- **TypeScript, strict.** `npm run build` type-checks (`strict`, `noUncheckedIndexedAccess`) before bundling.
+- **English by default, Russian on a button.** A typed dictionary (`src/i18n/en.ts`, `ru.ts`): the Russian file must have exactly the same keys or the build fails. The choice is stored in `localStorage` and sets `<html lang>`, the title and the meta tags. Russian plural forms use `Intl.PluralRules`.
+- **Light and dark themes** with a no-flash inline script, a glass look and a moving highlight under the active filter and section.
+- **Projects:** one featured block (Lectern) and a filterable grid. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
+- **Dates are computed in the browser:** age (from the birth date), years of experience (from a start date) and the footer year. Nothing to update by hand; see `src/ts/dates.ts`.
+- **Contact form** that posts to a Vercel function (`api/contact.ts`) and sends an e-mail through Resend. Client and server validation, length limits, a honeypot field, per-IP rate limit, CORS limited to the site origin, clear success and error states, and a readable message when the API is not configured.
+- **Accessibility:** skip link, visible focus, labels and `aria-*` on the form and popups, live status region, `prefers-reduced-motion` support, no horizontal scroll from 1440 px down to 320 px.
+- **SEO:** one `<title>`, canonical and Open Graph / Twitter tags with an image.
+- Self-hosted Inter (`@fontsource-variable/inter`): no calls to Google Fonts.
 
 ## Tech stack
-- HTML5, CSS3 (custom properties, `normalize.css`, local fonts)
-- Vanilla JavaScript (no bundler, no dependencies)
-- Hosting on Vercel
+- TypeScript, Vite, plain CSS (modules per area, tokens in `theme.css`)
+- Vercel (static hosting + one serverless function), Resend REST API
+- `simple-icons` for skill icons (only the used ones are bundled)
 
 ## Project structure
 ```
-index.html        # page markup and <template>s
-components/       # Tool, Timeline, Docs, Filter, Project, Copy scripts
-utils/            # constants.js — data for tools, timeline, docs, projects
-pages/            # index.css, index.js (page entry)
-variables/        # CSS custom properties
-vendor/           # normalize.css and fonts
-images/           # favicon, header background, photo
-docs/             # resume and certificate PDFs, screenshots
+index.html              page skeleton, meta tags, theme bootstrap script
+api/contact.ts          Vercel function: validation, rate limit, Resend
+public/                 favicon, photo, og.png, resume and certificates, project screenshots
+  projects/<id>/        optimised screenshots (webp) + thumb.webp per project
+src/
+  main.ts               entry point
+  config.ts             site URL, contact limits
+  i18n/en.ts, ru.ts     typed dictionaries (en defines the keys)
+  data/projects.ts      all projects (texts in EN and RU), featured project
+  data/shots.ts         screenshot list and sizes (generated)
+  data/skills.ts        skills and icons
+  ts/                   i18n, theme, dialog (popup flight), tilt, pill (moving highlight),
+                        projects, projectPopup, nav, about, contact, dates, utils
+  styles/               theme, base, header, cards, popup, sections, effects
+scripts/
+  check-i18n.ts         dictionary / markup / screenshot-caption consistency (runs in build)
+  test-api.ts           tests for api/contact.ts with a fake Resend
+  e2e.py                Playwright check of the built site (EN/RU, popups, form, overflow)
+docs/screenshots/       images used in this README
+vercel.json             framework vite, output dist, security headers
 ```
 
 ## Getting started
-No install needed. Open `index.html` in a browser, or serve the folder:
 ```bash
-npx serve .
+npm install
+npm run dev          # dev server (the contact form needs the API, see below)
+npm run build        # i18n check + strict type check + production build into dist/
+npm run preview      # serve the production build
+npm run test:api     # unit-style tests of api/contact.ts
+python3 scripts/e2e.py   # optional: Playwright end-to-end check (needs `npm run build` first)
 ```
 
-## Notes
-Personal project. Some project links point to educational layout mockups; brand names and logos belong to their owners.
+## Contact form setup
+The form posts JSON to `/api/contact`. The function sends the message with the [Resend](https://resend.com) REST API using `fetch`; there are no secrets in the repository.
+
+1. Create a Resend API key and verify a sending domain (or use Resend's test sender while experimenting).
+2. In Vercel: **Project → Settings → Environment Variables**, add:
+
+| Variable | Required | Example | Purpose |
+| --- | --- | --- | --- |
+| `RESEND_API_KEY` | yes | `re_...` | Resend API key |
+| `CONTACT_TO` | yes | `you@example.com` | where messages are delivered (comma-separated list allowed) |
+| `CONTACT_FROM` | yes | `Portfolio <contact@your-domain.com>` | sender on a verified Resend domain |
+| `ALLOWED_ORIGIN` | recommended | `https://portfolio-sigma-liart-35.vercel.app` | site origin(s), comma separated. If empty, only requests from the same host are accepted |
+
+3. Redeploy so the function sees the variables. Locally, `vercel dev` runs the site and the function together (put the values in an untracked `.env.local`; `.env.example` lists the names).
+
+How it behaves:
+- Missing variables: HTTP 503 `{ "ok": false, "error": "not_configured" }`; the form shows a clear message.
+- Validation: name up to 80 characters, a valid e-mail up to 120, message 10 to 2000 characters (limits live in `api/contact.ts` and `src/config.ts`, keep them in sync). Messages are sent as plain text; line breaks are removed from the subject.
+- Honeypot: a hidden `website` field; if it is filled the function answers success and sends nothing.
+- Rate limit: 3 messages per IP per 10 minutes, kept in memory of the function instance. It slows bursts but is best effort; add a Vercel Firewall rate-limit rule for a strict limit.
+- CORS: `Access-Control-Allow-Origin` is returned only for an allowed origin; others get 403.
+- Errors from Resend are logged by status only (no keys, no message text).
+
+## Editing content
+- **Projects:** `src/data/projects.ts` (EN and RU text, stack, links). Screenshots go to `public/projects/<id>/` and are listed in `src/data/shots.ts`; every screenshot name needs a `shot.<name>` caption in both dictionaries (the build checks this).
+- **UI texts, about, timeline:** `src/i18n/en.ts` and `ru.ts`.
+- **Birth date and experience start:** `src/ts/dates.ts`.
+- **Site URL for meta tags:** `index.html` (canonical, `og:url`, `og:image`) and `src/config.ts`.
+
+## Deploy
+The Vercel project auto-deploys from `main`. `vercel.json` sets the Vite framework preset and `dist` as the output directory; files in `api/` become serverless functions.
+
+## License / Notes
+Personal portfolio. Project screenshots belong to the respective repositories; brand names in the crypto and pawn-shop mockups belong to their owners.

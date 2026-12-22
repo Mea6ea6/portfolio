@@ -1,0 +1,23 @@
+{
+  "name": "portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio of Igor Malikov: vanilla TypeScript + Vite, EN/RU, contact form via a Vercel function",
+  "scripts": {
+    "dev": "vite",
+    "test:api": "node scripts/test-api.ts",
+    "typecheck": "tsc --noEmit",
+    "check:i18n": "node scripts/check-i18n.ts",
+    "build": "npm run check:i18n && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/Mea6ea6/portfolio.git" },
+  "dependencies": { "@fontsource-variable/inter": "^5.3.2" },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "simple-icons": "^16.41.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

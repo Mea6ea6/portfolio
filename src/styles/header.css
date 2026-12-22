@@ -1,0 +1,58 @@
+/* ===== Header ===== */
+h1 { display: flex; flex-direction: column; align-items: center; text-align: center; font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+h1 .title { font-size: clamp(22px, 6vw, 36px); letter-spacing: -.02em; }
+h1 .name { font-size: min(30vw, 180px); line-height: 1.05; }
+.role { margin-top: 4px; text-align: center; font-size: clamp(16px, 4.4vw, 22px); font-weight: 600; letter-spacing: -.01em; color: var(--muted); }
+.hello { max-width: 620px; margin: 14px auto 16px; text-align: center; text-wrap: balance; font-size: clamp(14px, 3.6vw, 17px); line-height: 1.55; }
+.facts, .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.chip { padding: 6px 12px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 1px 0 var(--shine); font-size: 13px; font-weight: 600; }
+.actions { margin-bottom: 22px; }
+
+/* The name: silver shimmer */
+.name {
+  display: inline-block;
+  padding: 0 .06em .08em 0; /* so the letters are not clipped */
+  background: linear-gradient(110deg, var(--text) 20%, var(--muted) 40%, #8d8d96 50%, var(--muted) 60%, var(--text) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+:root[data-theme="dark"] .name { background-image: linear-gradient(110deg, var(--text) 20%, #8d8d96 40%, #d4d4dc 50%, #8d8d96 60%, var(--text) 80%); }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -66.6% 0; } }
+@media (prefers-reduced-motion: reduce) { .name { animation: none; background-position: 50% 0; } }
+
+/* Round buttons in the top right corner */
+.round { position: absolute; top: 16px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+#theme { right: 16px; }
+#lang { right: 68px; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .3s; }
+/* Light theme shows the moon, dark theme the sun */
+#theme .sun, :root[data-theme="dark"] #theme .moon { display: none; }
+:root[data-theme="dark"] #theme .sun { display: block; }
+
+/* ===== Glass bars: section nav and project filters ===== */
+.bar {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); /* denser than plain glass so the text stays readable */
+}
+.bar.sticky { position: sticky; top: 8px; z-index: 5; }
+#nav, #filters { position: relative; display: flex; gap: 4px; padding: 8px; border-radius: 99px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+#nav::-webkit-scrollbar, #filters::-webkit-scrollbar { display: none; }
+#nav a, #filters button { position: relative; padding: 12px 16px; border-radius: 99px; background: transparent; color: var(--text); font: 600 14px "Inter Variable", Inter, system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background-color .35s ease, color .25s .1s, transform .2s; }
+#nav a.active, #filters button.active { color: var(--bg); } /* the text turns dark when the drop is under it */
+
+/* The drop under the chosen item, moved by pill.ts */
+.pill { position: absolute; top: 8px; bottom: 8px; left: 0; border-radius: 99px; background: var(--text); transition: opacity .25s; }
+#nav.idle .pill { opacity: 0; }
+
+/* Edge shadows: show that there are more items to the side */
+.bar::before, .bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.bar::before { left: 0; border-radius: 99px 0 0 99px; background: linear-gradient(to right, var(--edge), transparent); }
+.bar::after { right: 0; border-radius: 0 99px 99px 0; background: linear-gradient(to left, var(--edge), transparent); }
+.bar.more-left::before, .bar.more-right::after { opacity: 1; }

@@ -1,224 +1,155 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Igor Malikov — Frontend Developer</title>
-    <meta
-      name="description"
-      content="Frontend developer based in Yerevan. Portfolio of landing pages, web projects, and UI work."
-    />
-    <meta property="og:title" content="Igor Malikov — Frontend Developer" />
-    <meta
-      property="og:description"
-      content="Frontend developer based in Yerevan."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://portfolio-cyan-eight-25.vercel.app/"
-    />
-    <link
-      rel="shortcut icon"
-      href="./images/x-icon/__x-icon.svg"
-      type="image/svg+xml"
-    />
-    <link rel="stylesheet" href="./pages/index.css" />
-    <title>My web-page</title>
-  </head>
-  <body class="background">
-    <div class="page">
-      <header class="header">
-        <div class="header__box">
-          <h1 class="header__title">Hi, I'm Igor</h1>
-          <p class="header__subtitle">
-            Frontend developer crafting clean interfaces, currently exploring
-            new directions.
-          </p>
-          <a class="header__button" href="#portfolio">View Projects →</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igor Malikov — Frontend Developer</title>
+  <meta name="description" content="Frontend developer based in Yerevan. Projects: Lectern, SoulFlow, landing pages and web apps. Contact form and resume.">
+  <meta name="author" content="Igor Malikov">
+  <meta name="theme-color" content="#0e0e10">
+  <link rel="canonical" href="https://portfolio-sigma-liart-35.vercel.app/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Igor Malikov">
+  <meta property="og:title" content="Igor Malikov — Frontend Developer">
+  <meta property="og:description" content="Frontend developer based in Yerevan. Projects: Lectern, SoulFlow, landing pages and web apps. Contact form and resume.">
+  <meta property="og:url" content="https://portfolio-sigma-liart-35.vercel.app/">
+  <meta property="og:image" content="https://portfolio-sigma-liart-35.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Igor Malikov — Frontend Developer">
+  <meta name="twitter:description" content="Frontend developer based in Yerevan. Projects: Lectern, SoulFlow, landing pages and web apps. Contact form and resume.">
+  <meta name="twitter:image" content="https://portfolio-sigma-liart-35.vercel.app/og.png">
+
+  <script>
+    // Set the theme at once so the page does not flash: the saved one or the system one
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      try { if (localStorage.getItem("lang") === "ru") document.documentElement.lang = "ru"; } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip"></a>
+
+  <button id="lang" class="glass round" type="button"><b data-lang-label></b></button>
+  <button id="theme" class="glass round" type="button" data-i18n-attr="aria-label:theme.toggle">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>
+  </button>
+
+  <header>
+    <h1><span class="title" data-i18n="hero.title"></span><span class="name" data-i18n="hero.name"></span></h1>
+    <p class="role" data-i18n="hero.role"></p>
+    <p class="hello" data-i18n="hero.lead"></p>
+    <p class="facts">
+      <span class="chip" id="experience"></span>
+      <span class="chip" data-i18n="hero.location"></span>
+    </p>
+    <p class="actions">
+      <a class="button primary" href="#projects" data-i18n="hero.cta.projects"></a>
+      <a class="button" href="#contact" data-i18n="hero.cta.contact"></a>
+      <a class="button" href="/docs/resume.pdf" download data-i18n="hero.cta.resume"></a>
+    </p>
+  </header>
+
+  <div id="navBox" class="glass bar sticky">
+    <nav id="nav" data-i18n-attr="aria-label:nav.label">
+      <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#skills" data-i18n="nav.skills"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div id="featured"></div>
+      <h2 id="projectsTitle" data-i18n="projects.title"></h2>
+      <p class="sub" data-i18n="projects.sub"></p>
+      <div id="filtersBox" class="glass bar">
+        <div id="filters" role="group" data-i18n-attr="aria-label:projects.filters"></div>
+      </div>
+      <div id="cards"></div>
+    </section>
+
+    <section id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" data-i18n="about.title"></h2>
+      <div class="bio">
+        <div class="about-text">
+          <h3 data-i18n="about.name"></h3>
+          <p class="caption" id="aboutCaption"></p>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
         </div>
+        <aside class="about-side">
+          <img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo">
+          <h3 data-i18n="about.docs"></h3>
+          <ul class="docs">
+            <li><a class="doc" href="/docs/resume.pdf" download><span data-i18n="doc.resume"></span><span aria-hidden="true">↓</span></a></li>
+            <li><a class="doc" href="/docs/certificate-en.pdf" target="_blank" rel="noopener"><span data-i18n="doc.certEn"></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="doc" href="/docs/certificate-ru.pdf" target="_blank" rel="noopener"><span data-i18n="doc.certRu"></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </aside>
+      </div>
+      <h3 class="subtitle" data-i18n="timeline.title"></h3>
+      <ol id="timeline"></ol>
+    </section>
 
-        <div class="nav-bar">
-          <a class="nav-bar__link" href="#dev-tools">Dev Tools</a>
-          <a class="nav-bar__link" href="#about-me">About Me</a>
-          <a class="nav-bar__link" href="#portfolio">Portfolio</a>
+    <section id="skills" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle" data-i18n="skills.title"></h2>
+      <p class="sub" data-i18n="skills.sub"></p>
+      <ul id="skillList"></ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" data-i18n="contact.title"></h2>
+      <p class="sub" data-i18n="contact.sub"></p>
+      <form id="contactForm" class="panel" novalidate>
+        <div class="field">
+          <label for="cName" data-i18n="contact.name"></label>
+          <input id="cName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cNameErr">
+          <small class="err" id="cNameErr" role="alert"></small>
         </div>
-      </header>
-
-      <main class="content">
-        <section class="dev-tools" id="dev-tools">
-          <div class="container">
-            <div class="section__header">
-              <h2 class="section__title">Dev Tools</h2>
-              <div class="section__line"></div>
-            </div>
-            <div class="dev-tools__box">
-              <h3 class="dev-tools__title">Skills</h3>
-              <p class="dev-tools__caption">
-                Tools and technologies I work with
-              </p>
-              <div class="dev-tools__links">
-                <template id="tool-template">
-                  <a class="dev-tools__link" href="" title="" target="_blank">
-                    <span class="dev-tools__icon"></span>
-                    <span class="dev-tools__name"></span>
-                  </a>
-                </template>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="about-me" id="about-me">
-          <div class="container">
-            <div class="section__header">
-              <h2 class="section__title">About me</h2>
-              <div class="section__line"></div>
-            </div>
-            <div class="about-me__box">
-              <div class="about-me__text-block">
-                <h3 class="about-me__name">Igor Malikov</h3>
-                <p class="about-me__caption">Frontend dev, 22 years old</p>
-                <div class="about-me__description">
-                  <p class="about-me__info">
-                    Born in Voronezh, grew up in Moscow — graduated from the
-                    College of Computer Science and Programming at the Financial
-                    University. Picked up coding in my final years of school and
-                    never really stopped.
-                  </p>
-                  <p class="about-me__info">
-                    Currently based in Yerevan, studying psychology at the
-                    Russian-Armenian University and taking on freelance
-                    projects. I enjoy building clean, functional interfaces —
-                    from quick landing pages to more involved collaborations.
-                  </p>
-                </div>
-                <div class="about-me__timeline">
-                  <template id="timeline-template">
-                    <div class="about-me__timeline-item">
-                      <time class="about-me__timeline-date"></time>
-                      <strong class="about-me__timeline-title"></strong>
-                      <p class="about-me__timeline-desc"></p>
-                    </div>
-                  </template>
-                </div>
-              </div>
-              <div class="about-me__sidebar">
-                <div class="about-me__frame">
-                  <img
-                    class="about-me__img"
-                    src="./images/about-me/__my-photo.png"
-                    alt="Igor Malikov"
-                  />
-                </div>
-                <div class="about-me__accordion">
-                  <button class="about-me__accordion-trigger">
-                    <span>Documents</span>
-                    <span class="about-me__accordion-arrow">+</span>
-                  </button>
-                  <div class="about-me__accordion-content">
-                    <div class="about-me__docs">
-                      <template id="doc-template">
-                        <a class="about-me__doc" href="" target="_blank">
-                          <span class="about-me__doc-name"></span>
-                          <span class="about-me__doc-action"></span>
-                        </a>
-                      </template>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="about-me__orbit" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <section class="portfolio" id="portfolio">
-          <div class="container">
-            <div class="section__header">
-              <h2 class="section__title">Portfolio</h2>
-              <div class="section__line"></div>
-            </div>
-
-            <div class="portfolio__filters">
-              <button class="portfolio__filter active" data-filter="all">
-                All
-              </button>
-              <button class="portfolio__filter" data-filter="multi-page">
-                Multi-page
-              </button>
-              <button class="portfolio__filter" data-filter="landing">
-                Landing
-              </button>
-              <button class="portfolio__filter" data-filter="course">
-                Course
-              </button>
-            </div>
-            <div class="portfolio__items">
-              <template id="project-template">
-                <div class="portfolio__item">
-                  <div class="portfolio__item-header">
-                    <p class="portfolio__item-name"></p>
-                    <span class="portfolio__item-tag"></span>
-                  </div>
-                  <div class="portfolio__item-links">
-                    <a
-                      class="portfolio__item-link link_github"
-                      href=""
-                      title="link to the project github"
-                      target="_blank"
-                      >github</a
-                    >
-                    <a
-                      class="portfolio__item-link link_preview"
-                      href=""
-                      title="link to the project preview"
-                      target="_blank"
-                      >preview</a
-                    >
-                  </div>
-                </div>
-              </template>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <div class="container">
-          <div class="section__header">
-            <h2 class="section__title">Contacts</h2>
-            <div class="section__line"></div>
-          </div>
-          <div class="footer__box">
-            <p class="footer__caption">
-              Developed by
-              <span class="footer__caption-highlight">@Mea6ea6</span>
-            </p>
-            <div class="footer__links">
-              <button
-                class="footer__link footer__email"
-                data-copy="igor.sergeevich.814@gmail.com"
-              >
-                e-mail
-                <span class="footer__tooltip copy__tooltip">Click to copy</span>
-              </button>
-              <a class="footer__link" href="https://github.com/Mea6ea6"
-                >github</a
-              >
-            </div>
-          </div>
+        <div class="field">
+          <label for="cEmail" data-i18n="contact.email"></label>
+          <input id="cEmail" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cEmailErr">
+          <small class="err" id="cEmailErr" role="alert"></small>
         </div>
-      </footer>
-    </div>
+        <div class="field wide">
+          <label for="cMessage" data-i18n="contact.message"></label>
+          <textarea id="cMessage" name="message" rows="6" maxlength="2000" required aria-describedby="cMessageErr cCount"></textarea>
+          <small class="err" id="cMessageErr" role="alert"></small>
+          <small class="count" id="cCount"></small>
+        </div>
+        <!-- Honeypot: invisible to people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="send wide">
+          <button class="button primary" type="submit" id="cSend"><span data-i18n="contact.send"></span></button>
+          <a class="button" href="https://github.com/Mea6ea6" target="_blank" rel="noopener" data-i18n="contact.github"></a>
+        </div>
+        <p class="status wide" id="cStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
 
-    <script src="./utils/constants.js" defer></script>
-    <script src="./components/Tool.js" defer></script>
-    <script src="./components/Timeline.js" defer></script>
-    <script src="./components/Docs.js" defer></script>
-    <script src="./components/Filter.js" defer></script>
-    <script src="./components/Project.js" defer></script>
-    <script src="./components/Copy.js" defer></script>
-    <script src="pages/index.js" defer></script>
-  </body>
+  <footer>
+    <p id="footerRights"></p>
+    <p data-i18n="footer.built"></p>
+  </footer>
+
+  <!-- One popup for the whole site: src/ts/projectPopup.ts fills it -->
+  <dialog id="popup" aria-labelledby="popupTitle"></dialog>
+
+  <noscript><p class="noscript">This site needs JavaScript. GitHub: <a href="https://github.com/Mea6ea6">Mea6ea6</a></p></noscript>
+</body>
 </html>

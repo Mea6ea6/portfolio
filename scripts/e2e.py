@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""End-to-end check with Playwright (Chromium). Run `npm run build` first, then: python3 scripts/e2e.py
+Serves dist/ with `vite preview`, mocks /api/contact, checks EN/RU switch, popups, form states and horizontal scroll."""
+import json, subprocess, sys, time, socket, os
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+s = socket.socket(); s.bind(("", 0)); port = s.getsockname()[1]; s.close()
+srv = subprocess.Popen(["npx", "vite", "preview", "--port", str(port), "--strictPort"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+URL = f"http://localhost:{port}/"
+import urllib.request
+for _ in range(100):
+    try: urllib.request.urlopen(f"http://localhost:{port}/", timeout=1); break
+    except Exception: time.sleep(0.2)
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond: raise AssertionError(msg)
+    ok += 1; print("ok  ", msg)
+
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
+        page = ctx.new_page()
+        errors = []
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(URL, wait_until="networkidle")
+
+        # --- i18n
+        check(page.evaluate("document.documentElement.lang") == "en", "default language is English")
+        check("Frontend Developer" in page.title(), "EN title")
+        check(page.locator("h1 .name").inner_text() == "Igor", "EN hero name")
+        age = page.locator("#aboutCaption").inner_text(); check("years old" in age and age.split(",")[1].strip()[:2].isdigit(), f"age computed: {age}")
+        check("+ years" in page.locator("#experience").inner_text(), "experience computed: " + page.locator("#experience").inner_text())
+        check(str(time.localtime().tm_year) in page.locator("#footerRights").inner_text(), "footer year computed")
+        page.click("#lang")
+        check(page.evaluate("document.documentElement.lang") == "ru", "switch to RU sets <html lang>")
+        check(page.evaluate("localStorage.getItem('lang')") == "ru", "RU choice stored")
+        check(page.locator("h1 .name").inner_text() == "Игорь", "RU hero name")
+        check("Игорь" in page.title(), "RU title")
+        check("лет" in page.locator("#aboutCaption").inner_text() or "год" in page.locator("#aboutCaption").inner_text(), "RU plural: " + page.locator("#aboutCaption").inner_text())
+        page.reload(wait_until="networkidle")
+        check(page.evaluate("document.documentElement.lang") == "ru", "RU persists after reload")
+        page.click("#lang")
+        check(page.evaluate("document.documentElement.lang") == "en", "back to EN")
+
+        # --- cards, filter
+        total = page.locator("#cards .card").count(); check(total >= 20, f"{total} project cards")
+        page.click("#filters button >> text=Course")
+        n_course = page.locator("#cards .card").count()
+        check(0 < n_course < total, f"filter Course shows {n_course}")
+        page.click("#filters button >> text=All")
+        check(page.locator("#cards .card").count() == total, "filter All restores")
+
+        # --- project popup
+        page.locator("#cards .card").first.click()
+        d = page.locator("#popup"); expect(d).to_be_visible()
+        check(page.locator("#popupTitle").inner_text() != "", "popup has title")
+        cap1 = page.locator("#popup figcaption").inner_text()
+        page.click("#popup .next"); cap2 = page.locator("#popup figcaption").inner_text()
+        check(cap1 != cap2, f"gallery next: '{cap1}' -> '{cap2}'")
+        check(page.locator("#popup a.button.primary").get_attribute("href").startswith("https://"), "live link present")
+        page.keyboard.press("Escape"); page.wait_for_timeout(600)
+        check(not d.is_visible(), "Esc closes popup")
+        # popup of a source-only project
+        page.locator('#cards .card[data-id="express-mesto-gha"]').click(); expect(d).to_be_visible()
+        check(page.locator("#popup .hint").count() == 1, "source-only note shown")
+        page.click("#popup .x"); page.wait_for_timeout(600)
+        # featured Lectern
+        page.click(".feature [data-open]"); expect(d).to_be_visible()
+        check(page.locator("#popupTitle").inner_text() == "Lectern" and page.locator("#popup .thumbs button").count() == 6, "Lectern popup with 6 screenshots")
+        check("lectern-wheat.vercel.app" in page.locator("#popup a.primary").get_attribute("href"), "Lectern live link")
+        page.keyboard.press("Escape"); page.wait_for_timeout(600)
+        check(page.locator('.card[data-id="lectern"]').count() == 0, "Lectern is not a normal card")
+        check(page.locator('.card[data-id="wishlist"]').count() == 1, "Wishlist is a normal card")
+
+        # --- contact form with mocked API
+        mode = {"v": "ok"}
+        def handler(route):
+            v = mode["v"]
+            if v == "ok": route.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True}))
+            elif v == "429": route.fulfill(status=429, content_type="application/json", body=json.dumps({"ok": False, "error": "rate_limited"}))
+            elif v == "503": route.fulfill(status=503, content_type="application/json", body=json.dumps({"ok": False, "error": "not_configured"}))
+            elif v == "422": route.fulfill(status=422, content_type="application/json", body=json.dumps({"ok": False, "error": "invalid", "fields": ["email"]}))
+            elif v == "html": route.fulfill(status=404, content_type="text/html", body="<h1>nope</h1>")
+            else: route.abort()
+        page.route("**/api/contact", handler)
+        page.locator("#cSend").scroll_into_view_if_needed()
+        page.click("#cSend")
+        check(page.locator("#cNameErr").inner_text() != "" and page.locator("#cName").get_attribute("aria-invalid") == "true", "empty submit shows name error")
+        check(page.evaluate("document.activeElement.id") == "cName", "focus moves to first invalid field")
+        page.fill("#cName", "Ann"); page.fill("#cEmail", "bad"); page.fill("#cMessage", "short")
+        page.click("#cSend")
+        check(page.locator("#cEmailErr").inner_text() != "" and page.locator("#cMessageErr").inner_text() != "", "bad email + short message errors")
+        check(page.locator("#cNameErr").inner_text() == "", "valid name has no error")
+        page.fill("#cEmail", "ann@example.com"); page.fill("#cMessage", "Hello, nice portfolio!")
+        check("22" in page.locator("#cCount").inner_text() or "/" in page.locator("#cCount").inner_text(), "message counter")
+        posted = {}
+        page.on("request", lambda r: posted.update(json.loads(r.post_data)) if r.url.endswith("/api/contact") and r.post_data else None)
+        page.click("#cSend"); page.wait_for_selector("#cStatus[data-kind=ok]")
+        check(posted.get("email") == "ann@example.com" and posted.get("website") == "", "payload posted incl. empty honeypot")
+        check(page.locator("#cName").input_value() == "", "form reset after success")
+        for m, kind in (("429", "fail"), ("503", "fail"), ("422", "fail"), ("html", "fail"), ("abort", "fail")):
+            mode["v"] = m
+            page.fill("#cName", "Ann"); page.fill("#cEmail", "ann@example.com"); page.fill("#cMessage", "Hello, nice portfolio!")
+            page.click("#cSend"); page.wait_for_selector("#cStatus[data-kind=fail]")
+            check(page.locator("#cStatus").inner_text() != "" and page.locator("#cSend").is_enabled(), f"error state for {m}: {page.locator('#cStatus').inner_text()}")
+            if m == "422": check(page.locator("#cEmailErr").inner_text() != "", "server field error shown")
+        page.click("#lang")
+        check("Не удалось" in page.locator("#cStatus").inner_text() or "сети" in page.locator("#cStatus").inner_text(), "status message re-translated: " + page.locator("#cStatus").inner_text())
+        page.click("#lang")
+
+        # --- theme
+        before = page.evaluate("document.documentElement.dataset.theme"); page.click("#theme")
+        check(page.evaluate("document.documentElement.dataset.theme") != before, "theme toggles")
+        page.click("#theme")
+        check(not [e for e in errors if "api/contact" not in e and "Failed to load resource" not in e], f"no console errors {errors}")
+
+        # --- responsive: no horizontal scroll
+        for w in (1440, 1024, 768, 390, 320):
+            for lang in ("en", "ru"):
+                c2 = b.new_context(viewport={"width": w, "height": 800}, is_mobile=w < 700, has_touch=w < 700)
+                c2.add_init_script(f"localStorage.setItem('lang','{lang}')")
+                pg = c2.new_page(); pg.goto(URL, wait_until="networkidle")
+                over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                check(over <= 0, f"no horizontal scroll at {w}px {lang} (overflow {over})")
+                pg.locator("#cards .card").first.click(); pg.wait_for_timeout(600)
+                dw = pg.evaluate("(()=>{const r=document.querySelector('#popup').getBoundingClientRect();return [r.left,r.right,innerWidth]})()")
+                check(dw[0] >= 0 and dw[1] <= dw[2] + 1, f"popup fits at {w}px")
+                c2.close()
+        b.close()
+    print(f"\nALL PASSED ({ok} checks)")
+except Exception as e:
+    print("FAILED:", e); sys.exit(1)
+finally:
+    os.killpg(srv.pid, 15)
