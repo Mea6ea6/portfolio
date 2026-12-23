@@ -33,7 +33,29 @@ try:
         check("Frontend Developer" in page.title(), "EN title")
         check(page.locator("h1 .name").inner_text() == "Igor", "EN hero name")
         age = page.locator("#aboutCaption").inner_text(); check("years old" in age and age.split(",")[1].strip()[:2].isdigit(), f"age computed: {age}")
-        check("+ years" in page.locator("#experience").inner_text(), "experience computed: " + page.locator("#experience").inner_text())
+        check("+ years" in page.locator("#aboutP2").inner_text() and "Yerevan" in page.locator("#aboutP2").inner_text(), "experience + Yerevan moved into About: " + page.locator("#aboutP2").inner_text()[:60])
+        check("Claude" in page.locator("#aboutP4").inner_text() and "Anthropic" in page.locator("#aboutP4").inner_text(), "About mentions Claude / Anthropic")
+        check(page.locator(".chip").count() == 0, "no hero chips")
+        order = page.evaluate("[...document.querySelectorAll('main > section')].map(s => s.id)")
+        check(order == ["skills", "about", "projects", "contact"], f"original section order {order}")
+        check(page.evaluate("getComputedStyle(document.querySelector('footer')).borderTopWidth") == "0px", "footer has no top line")
+        check(page.locator("#bg .orb").count() >= 4, "floating background shapes present")
+        # --- nav at the top: nothing active, readable
+        check(page.locator("#nav a.active").count() == 0 and page.locator("#nav[class~=idle]").count() == 1, "nav idle at page top")
+        check(page.evaluate("getComputedStyle(document.querySelector('#nav a')).color") == page.evaluate("getComputedStyle(document.body).color"), "nav items readable at top")
+        # --- scrolling page and reveal
+        check(page.evaluate("document.documentElement.scrollHeight") > 3 * 900, "page is long and scrolls")
+        check(page.locator(".tree li").count() == 6 and page.locator("#docList .docCard").count() == 3, "timeline tree (6) and 3 document cards")
+        check(all(page.evaluate("[...document.querySelectorAll('#docList img')].map(i=>i.getAttribute('src'))")), "document previews have src")
+        page.evaluate("window.scrollTo(0, 0)")
+        y0 = page.evaluate("[...document.querySelectorAll('#bg .orb')].map(o => o.style.transform).join('|')"); page.wait_for_timeout(1500)
+        y1 = page.evaluate("[...document.querySelectorAll('#bg .orb')].map(o => o.style.transform).join('|')")
+        check(y0 != y1, "background shapes drift")
+        page.evaluate("window.scrollTo(0, document.querySelector('#contact').offsetTop - 100)"); page.wait_for_timeout(900)
+        check(page.locator("#nav a.active").inner_text() == "Contact" and page.locator("#nav a.active").get_attribute("aria-current") == "true", "nav follows scroll to Contact")
+        check(page.locator("#contact .panel.in").count() == 1, "contact panel revealed on scroll")
+        page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(700)
+        check(page.locator("#nav a.active").count() == 0 and page.locator("#nav a[aria-current]").count() == 0, "nav clears again after scrolling back to top")
         check(str(time.localtime().tm_year) in page.locator("#footerRights").inner_text(), "footer year computed")
         page.click("#lang")
         check(page.evaluate("document.documentElement.lang") == "ru", "switch to RU sets <html lang>")
@@ -65,8 +87,9 @@ try:
         page.keyboard.press("Escape"); page.wait_for_timeout(600)
         check(not d.is_visible(), "Esc closes popup")
         # popup of a source-only project
-        page.locator('#cards .card[data-id="express-mesto-gha"]').click(); expect(d).to_be_visible()
+        page.locator('#cards .card[data-id="react-mesto"]').click(); expect(d).to_be_visible()
         check(page.locator("#popup .hint").count() == 1, "source-only note shown")
+        check(page.locator('#cards .card[data-id="express-mesto-gha"]').count() == 0, "Express Mesto API card removed")
         page.click("#popup .x"); page.wait_for_timeout(600)
         # featured Lectern
         page.click(".feature [data-open]"); expect(d).to_be_visible()
@@ -83,6 +106,7 @@ try:
             if v == "ok": route.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True}))
             elif v == "429": route.fulfill(status=429, content_type="application/json", body=json.dumps({"ok": False, "error": "rate_limited"}))
             elif v == "503": route.fulfill(status=503, content_type="application/json", body=json.dumps({"ok": False, "error": "not_configured"}))
+            elif v == "502p": route.fulfill(status=502, content_type="application/json", body=json.dumps({"ok": False, "error": "provider_rejected"}))
             elif v == "422": route.fulfill(status=422, content_type="application/json", body=json.dumps({"ok": False, "error": "invalid", "fields": ["email"]}))
             elif v == "html": route.fulfill(status=404, content_type="text/html", body="<h1>nope</h1>")
             else: route.abort()
@@ -102,7 +126,7 @@ try:
         page.click("#cSend"); page.wait_for_selector("#cStatus[data-kind=ok]")
         check(posted.get("email") == "ann@example.com" and posted.get("website") == "", "payload posted incl. empty honeypot")
         check(page.locator("#cName").input_value() == "", "form reset after success")
-        for m, kind in (("429", "fail"), ("503", "fail"), ("422", "fail"), ("html", "fail"), ("abort", "fail")):
+        for m, kind in (("429", "fail"), ("503", "fail"), ("502p", "fail"), ("422", "fail"), ("html", "fail"), ("abort", "fail")):
             mode["v"] = m
             page.fill("#cName", "Ann"); page.fill("#cEmail", "ann@example.com"); page.fill("#cMessage", "Hello, nice portfolio!")
             page.click("#cSend"); page.wait_for_selector("#cStatus[data-kind=fail]")

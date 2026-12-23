@@ -3,6 +3,8 @@ import { calm } from "./utils";
 
 export interface Pill {
   select(index: number, animate?: boolean): void;
+  /** No item is active (the reader is above the first section). */
+  clear(): void;
   items: HTMLElement[];
   refresh(): void;
 }
@@ -53,9 +55,15 @@ export function setupPill(
     });
   }
 
+  function clear(): void {
+    bar.classList.add("idle");
+    items.forEach((el) => { el.classList.remove("active"); el.removeAttribute("aria-current"); if (activeAttr === "aria-pressed") el.setAttribute("aria-pressed", "false"); });
+  }
+
   function select(index: number, animate = true): void {
     const to = items[index];
     if (!to) return;
+    bar.classList.remove("idle");
     const from = animate ? items[active] ?? null : null;
     active = index;
     mark(index);
@@ -71,5 +79,5 @@ export function setupPill(
   window.addEventListener("resize", refresh);
   document.fonts.ready.then(refresh);
   refresh();
-  return { select, items, refresh };
+  return { select, clear, items, refresh };
 }

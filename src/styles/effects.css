@@ -1,12 +1,11 @@
 /* ===== Hover: things only grow, nothing moves up or down ===== */
 @media (hover: hover) {
-  .card:hover, .skill:hover, #timeline li:hover { transform: scale(1.02); background-color: var(--shine); }
+  .card:hover, .skill:hover, .docCard:hover, .tree .leaf:hover { transform: scale(1.02); background-color: var(--shine); }
   .card:hover .tag { background: var(--text); color: var(--bg); }
   .skill:hover svg { transform: rotate(-8deg) scale(1.12); background: var(--text); color: var(--bg); }
   .feature:hover { background-color: var(--shine); }
   .feature:hover .feature-shots .s1 { transform: translate(-1.5%, -2%) rotate(-1.5deg); }
   .feature:hover .feature-shots .s2 { transform: translate(1.5%, 2%) rotate(1.5deg); }
-  .doc:hover { background: var(--text); color: var(--bg); transform: scale(1.02); }
 
   .round:hover { transform: scale(1.1); background-color: var(--shine); }
   #theme:hover svg { rotate: 25deg; }
@@ -23,7 +22,7 @@
 }
 
 /* Press: every button sinks a little (comes after hover, so it wins) */
-.card:active, .skill:active, .doc:active, .button:active, .x:active, #nav a:active, #filters button:active, .round:active, .thumbs button:active { transform: scale(.94); }
+.card:active, .skill:active, .docCard:active, .button:active, .x:active, #nav a:active, #filters button:active, .round:active, .thumbs button:active { transform: scale(.94); }
 #theme:active svg { rotate: 60deg; }
 
 /* Reduce motion: no animation or smooth scrolling */

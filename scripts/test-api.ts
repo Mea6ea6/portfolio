@@ -1,6 +1,6 @@
 // Runs api/contact.ts against a fake Resend. Usage: npm run test:api
 import assert from "node:assert/strict";
-import { OPTIONS, POST } from "../api/contact.ts";
+import { GET, OPTIONS, POST } from "../api/contact.ts";
 
 const ORIGIN = "https://site.example";
 let calls: { url: string; init: RequestInit }[] = [];
@@ -61,9 +61,13 @@ const codes: number[] = [];
 for (let i = 0; i < 4; i++) codes.push((await POST(req(good, {}, "9.9.9.9"))).status);
 assert.deepEqual(codes, [200, 200, 200, 429]);
 
-// 6. Resend failure and preflight
+// 6. Resend failures and preflight
 globalThis.fetch = (async () => new Response("{}", { status: 500 })) as typeof fetch;
 r = await POST(req(good, {}, "10.0.0.1")); assert.equal(r.status, 502); assert.equal((await json(r)).error, "send_failed");
+globalThis.fetch = (async () => new Response(JSON.stringify({ name: "validation_error", message: "domain is not verified" }), { status: 403 })) as typeof fetch;
+r = await POST(req(good, {}, "10.0.0.2")); assert.equal(r.status, 502); assert.equal((await json(r)).error, "provider_rejected");
+r = GET(); const h = await json(r); assert.equal(h.configured, true); assert.deepEqual(h.missing, []);
+delete process.env.CONTACT_FROM; assert.deepEqual((await json(GET())).missing, ["CONTACT_FROM"]); process.env.CONTACT_FROM = "Site <site@example.com>";
 const pre = OPTIONS(new Request("https://site.example/api/contact", { method: "OPTIONS", headers: { origin: ORIGIN, host: "site.example" } }));
 assert.equal(pre.status, 204); assert.equal(pre.headers.get("access-control-allow-origin"), ORIGIN);
 assert.equal(OPTIONS(new Request("https://site.example/api/contact", { method: "OPTIONS", headers: { origin: "https://evil.example" } })).status, 403);

@@ -18,7 +18,7 @@ dialog {
   background-image: radial-gradient(circle at calc(50% + var(--x) * 50%) calc(25% + var(--y) * 40%), var(--shine), transparent 55%);
   backdrop-filter: blur(32px) saturate(170%);
   box-shadow: inset 0 1px 0 var(--shine), 0 8px 24px var(--shadow);
-  transform: perspective(900px) rotateX(calc(var(--y) * -4deg)) rotateY(calc(var(--x) * 4deg));
+  transform: perspective(900px) rotateX(calc(var(--y) * -2.7deg)) rotateY(calc(var(--x) * 2.7deg));
   transition: transform .15s ease-out;
   touch-action: pan-y; /* the popup scrolls vertically; the tilt follows the finger */
   scrollbar-width: thin;

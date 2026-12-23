@@ -6,20 +6,28 @@ import { tilt, onTilt, askMotion } from "./tilt";
 
 export type FlyDialog = HTMLDialogElement & { source?: HTMLElement };
 
+/** Flight strength: 1 was the original wishlist effect, 1.5 is 1.5 times weaker. */
+const STRENGTH = 1.5;
+
 /** From the source to the centre, or back when back = true. */
 function fly(dialog: FlyDialog, back: boolean): Animation | null {
   if (calm() || !dialog.source) return null;
   const from = dialog.source.getBoundingClientRect();
   const to = dialog.getBoundingClientRect();
-  const inSource = {
-    translate: `${from.left + from.width / 2 - to.left - to.width / 2}px ${from.top + from.height / 2 - to.top - to.height / 2}px`,
-    scale: `${from.width / to.width} ${from.height / to.height}`, // exactly the size of the source
-    opacity: 1,
-  };
+  // The flight covers only 1/STRENGTH of the way between the source and the centre (it was the full way
+  // before), so the movement, the size change and the overshoot are about 1.5 times weaker.
+  const k = 1 / STRENGTH;
+  const dx = from.left + from.width / 2 - to.left - to.width / 2;
+  const dy = from.top + from.height / 2 - to.top - to.height / 2;
+  const sx = 1 + (from.width / to.width - 1) * k;
+  const sy = 1 + (from.height / to.height - 1) * k;
+  const inSource = { translate: `${dx * k}px ${dy * k}px`, scale: `${sx} ${sy}`, opacity: 0 };
   const inCenter = { translate: "0px 0px", scale: "1 1", opacity: 1 };
-  return dialog.animate(back ? [inCenter, inSource] : [inSource, inCenter], {
-    duration: back ? 250 : 450,
-    easing: back ? "ease-in" : "cubic-bezier(.2, 1.2, .35, 1)", // overshoots a little and settles
+  // fades in during the first part of the flight so the shorter way does not look like a jump
+  const frames = back ? [inCenter, inSource] : [inSource, { opacity: 1, offset: 0.45 }, inCenter];
+  return dialog.animate(frames, {
+    duration: back ? 220 : 400,
+    easing: back ? "ease-in" : "cubic-bezier(.2, 1.13, .35, 1)", // overshoots a little and settles
     fill: back ? "forwards" : "none",
   });
 }

@@ -247,16 +247,6 @@ export const projects: Project[] = [
     repo: gh("react-mesto"),
   },
   {
-    id: "express-mesto-gha", name: "Express Mesto API", kind: "course",
-    tagline: { en: "Backend of Mesto: Express, MongoDB, JWT in an httpOnly cookie.", ru: "Бэкенд Mesto: Express, MongoDB, JWT в httpOnly-куке." },
-    about: {
-      en: "The backend part of the Mesto course project, with no UI. Sign-up and sign-in with bcrypt-hashed passwords, JWT in an httpOnly cookie, auth middleware, users and cards endpoints, Joi request validation, centralized error handling, winston logs, helmet and a CORS allow-list.",
-      ru: "Серверная часть учебного проекта Mesto, без интерфейса. Регистрация и вход с bcrypt-хешами, JWT в httpOnly-куке, middleware авторизации, эндпоинты пользователей и карточек, валидация Joi, централизованная обработка ошибок, логи winston, helmet и белый список CORS.",
-    },
-    stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Joi"],
-    repo: gh("express-mesto-gha"),
-  },
-  {
     id: "react-mesto-api-full-gha", name: "Mesto Full-stack", kind: "course",
     tagline: { en: "React frontend and Express API combined in one monorepo.", ru: "React-фронтенд и Express API в одном монорепозитории." },
     about: {

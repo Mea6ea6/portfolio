@@ -8,6 +8,8 @@ import "./styles/popup.css";
 import "./styles/sections.css";
 import "./styles/effects.css";
 
+import { setupBackground } from "./ts/background";
+import { reveal } from "./ts/reveal";
 import { setupAbout } from "./ts/about";
 import { setupContact } from "./ts/contact";
 import { initI18n, getLang, setLang, t, onLangChange } from "./ts/i18n";
@@ -30,6 +32,8 @@ setupProjectPopup();
 setupAbout();
 setupProjects();
 setupNav();
+setupBackground();
+reveal();
 setupContact();
 
 paintLangButton();

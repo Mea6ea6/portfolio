@@ -7,7 +7,7 @@ type Field = "name" | "email" | "message";
 interface Msg { key: Key; vars?: Record<string, string | number> }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const API_ERRORS = ["rate_limited", "not_configured", "forbidden", "invalid", "send_failed"] as const;
+const API_ERRORS = ["rate_limited", "not_configured", "provider_rejected", "forbidden", "invalid", "send_failed"] as const;
 type ApiError = (typeof API_ERRORS)[number];
 const isApiError = (v: unknown): v is ApiError => (API_ERRORS as readonly unknown[]).includes(v);
 

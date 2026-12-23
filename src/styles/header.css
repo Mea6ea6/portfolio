@@ -45,11 +45,12 @@ h1 .name { font-size: min(30vw, 180px); line-height: 1.05; }
 #nav, #filters { position: relative; display: flex; gap: 4px; padding: 8px; border-radius: 99px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 #nav::-webkit-scrollbar, #filters::-webkit-scrollbar { display: none; }
 #nav a, #filters button { position: relative; padding: 12px 16px; border-radius: 99px; background: transparent; color: var(--text); font: 600 14px "Inter Variable", Inter, system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background-color .35s ease, color .25s .1s, transform .2s; }
-#nav a.active, #filters button.active { color: var(--bg); } /* the text turns dark when the drop is under it */
+#nav:not(.idle) a.active, #filters button.active { color: var(--bg); } /* the text turns dark when the drop is under it */
 
 /* The drop under the chosen item, moved by pill.ts */
 .pill { position: absolute; top: 8px; bottom: 8px; left: 0; border-radius: 99px; background: var(--text); transition: opacity .25s; }
 #nav.idle .pill { opacity: 0; }
+#nav.idle a { color: var(--text); }
 
 /* Edge shadows: show that there are more items to the side */
 .bar::before, .bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s; }

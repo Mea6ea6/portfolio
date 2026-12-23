@@ -4,7 +4,8 @@ import { shots } from "../data/shots";
 import { applyI18n, loc, onLangChange, t } from "./i18n";
 import { setupPill } from "./pill";
 import { kindLabel, linksHtml, openProject, stackHtml } from "./projectPopup";
-import { $, calm, esc } from "./utils";
+import { revealCards } from "./reveal";
+import { $, esc } from "./utils";
 
 type Filter = "all" | Kind;
 const filters: Filter[] = ["all", "app", "multipage", "landing", "course"];
@@ -20,12 +21,11 @@ function renderCards(): void {
   box.innerHTML = "";
   const shown = projects.filter((p) => current === "all" || p.kind === current);
   if (!shown.length) box.innerHTML = `<p class="empty">${esc(t("projects.empty"))}</p>`;
-  shown.forEach((p, i) => {
+  shown.forEach((p) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "card";
     card.dataset.id = p.id;
-    if (!calm()) card.style.animationDelay = `${Math.min(i, 12) * 25}ms`;
     card.innerHTML = `
       ${thumbHtml(p)}
       <span class="head"><b>${esc(p.name)}</b><span class="tag">${esc(kindLabel(p))}</span></span>
@@ -34,6 +34,7 @@ function renderCards(): void {
     card.addEventListener("click", () => openProject(p, card));
     box.append(card);
   });
+  revealCards(box);
 }
 
 function renderFeatured(): void {

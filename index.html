@@ -29,6 +29,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("theme"); } catch (e) {}
+      document.documentElement.classList.add("js");
       document.documentElement.dataset.theme =
         saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       try { if (localStorage.getItem("lang") === "ru") document.documentElement.lang = "ru"; } catch (e) {}
@@ -49,10 +50,6 @@
     <h1><span class="title" data-i18n="hero.title"></span><span class="name" data-i18n="hero.name"></span></h1>
     <p class="role" data-i18n="hero.role"></p>
     <p class="hello" data-i18n="hero.lead"></p>
-    <p class="facts">
-      <span class="chip" id="experience"></span>
-      <span class="chip" data-i18n="hero.location"></span>
-    </p>
     <p class="actions">
       <a class="button primary" href="#projects" data-i18n="hero.cta.projects"></a>
       <a class="button" href="#contact" data-i18n="hero.cta.contact"></a>
@@ -62,14 +59,44 @@
 
   <div id="navBox" class="glass bar sticky">
     <nav id="nav" data-i18n-attr="aria-label:nav.label">
-      <a href="#projects" data-i18n="nav.projects"></a>
-      <a href="#about" data-i18n="nav.about"></a>
       <a href="#skills" data-i18n="nav.skills"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#projects" data-i18n="nav.projects"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
     </nav>
   </div>
 
   <main id="main">
+    <section id="skills" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle" data-i18n="skills.title"></h2>
+      <p class="sub" data-i18n="skills.sub"></p>
+      <ul id="skillList"></ul>
+    </section>
+    <section id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" data-i18n="about.title"></h2>
+      <div class="bio reveal">
+        <div class="about-text">
+          <h3 data-i18n="about.name"></h3>
+          <p class="caption" id="aboutCaption"></p>
+          <p id="aboutP1"></p>
+          <p id="aboutP2"></p>
+          <p id="aboutP3"></p>
+          <p id="aboutP4"></p>
+          <p id="aboutP5"></p>
+        </div>
+        <aside class="about-side">
+          <img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo">
+        </aside>
+      </div>
+
+      <h3 class="subtitle" data-i18n="timeline.title"></h3>
+      <ol id="timeline" class="tree"></ol>
+
+      <h3 class="subtitle" data-i18n="docs.title"></h3>
+      <p class="sub left" data-i18n="docs.sub"></p>
+      <ul id="docList"></ul>
+    </section>
+
     <section id="projects" aria-labelledby="projectsTitle">
       <div id="featured"></div>
       <h2 id="projectsTitle" data-i18n="projects.title"></h2>
@@ -78,35 +105,6 @@
         <div id="filters" role="group" data-i18n-attr="aria-label:projects.filters"></div>
       </div>
       <div id="cards"></div>
-    </section>
-
-    <section id="about" aria-labelledby="aboutTitle">
-      <h2 id="aboutTitle" data-i18n="about.title"></h2>
-      <div class="bio">
-        <div class="about-text">
-          <h3 data-i18n="about.name"></h3>
-          <p class="caption" id="aboutCaption"></p>
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-        </div>
-        <aside class="about-side">
-          <img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo">
-          <h3 data-i18n="about.docs"></h3>
-          <ul class="docs">
-            <li><a class="doc" href="/docs/resume.pdf" download><span data-i18n="doc.resume"></span><span aria-hidden="true">↓</span></a></li>
-            <li><a class="doc" href="/docs/certificate-en.pdf" target="_blank" rel="noopener"><span data-i18n="doc.certEn"></span><span aria-hidden="true">↗</span></a></li>
-            <li><a class="doc" href="/docs/certificate-ru.pdf" target="_blank" rel="noopener"><span data-i18n="doc.certRu"></span><span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </aside>
-      </div>
-      <h3 class="subtitle" data-i18n="timeline.title"></h3>
-      <ol id="timeline"></ol>
-    </section>
-
-    <section id="skills" aria-labelledby="skillsTitle">
-      <h2 id="skillsTitle" data-i18n="skills.title"></h2>
-      <p class="sub" data-i18n="skills.sub"></p>
-      <ul id="skillList"></ul>
     </section>
 
     <section id="contact" aria-labelledby="contactTitle">

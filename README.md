@@ -16,13 +16,16 @@
 </div>
 
 ## About
-A single-page personal portfolio: a featured project (Lectern), 23 other projects with screenshot popups, an about section with a timeline, skills and a contact form. It reuses the visual language of my [wishlist](https://github.com/Mea6ea6/wishlist) site: black and white Swiss style, Inter, glass surfaces, popups that fly out of the tapped card with a 3D tilt. There is no UI framework; everything is TypeScript modules built by Vite.
+A single-page personal portfolio: a featured project (Lectern), 22 other projects with screenshot popups, skills, an about section with a timeline tree and document cards, and a contact form. It reuses the visual language of my [wishlist](https://github.com/Mea6ea6/wishlist) site: black and white Swiss style, Inter, glass surfaces, popups that fly out of the tapped card with a 3D tilt. There is no UI framework; everything is TypeScript modules built by Vite.
 
 ## Screenshots
 | Desktop | Mobile |
 | --- | --- |
 | <img src="docs/screenshots/home-desktop.png" width="520" alt="Hero, desktop"> | <img src="docs/screenshots/home-mobile.png" width="200" alt="Hero, mobile"> |
 
+<img src="docs/screenshots/about-desktop.png" width="720" alt="About section">
+<img src="docs/screenshots/timeline-desktop.png" width="720" alt="Timeline as a tree">
+<img src="docs/screenshots/documents-desktop.png" width="720" alt="Document cards with previews">
 <img src="docs/screenshots/featured-desktop.png" width="720" alt="Featured project block">
 <img src="docs/screenshots/projects-desktop.png" width="720" alt="Project cards with filters">
 <img src="docs/screenshots/popup-desktop.png" width="720" alt="Project popup with a screenshot gallery">
@@ -35,6 +38,9 @@ A single-page personal portfolio: a featured project (Lectern), 23 other project
 - **English by default, Russian on a button.** A typed dictionary (`src/i18n/en.ts`, `ru.ts`): the Russian file must have exactly the same keys or the build fails. The choice is stored in `localStorage` and sets `<html lang>`, the title and the meta tags. Russian plural forms use `Intl.PluralRules`.
 - **Light and dark themes** with a no-flash inline script, a glass look and a moving highlight under the active filter and section.
 - **Projects:** one featured block (Lectern) and a filterable grid. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
+- **Page flow:** hero, skills, about (text, timeline tree, documents), projects, contact. Blocks fade in one after another while scrolling (IntersectionObserver; off with reduced motion).
+- **Animated background:** soft glass-like spheres, rings and tiles drift in random directions (`src/ts/background.ts`, transforms only, fewer shapes on phones, paused in hidden tabs and with reduced motion).
+- **Documents:** cards with a preview of the first PDF page (`public/docs/*.webp`, made with `pdftoppm`) and a short description.
 - **Dates are computed in the browser:** age (from the birth date), years of experience (from a start date) and the footer year. Nothing to update by hand; see `src/ts/dates.ts`.
 - **Contact form** that posts to a Vercel function (`api/contact.ts`) and sends an e-mail through Resend. Client and server validation, length limits, a honeypot field, per-IP rate limit, CORS limited to the site origin, clear success and error states, and a readable message when the API is not configured.
 - **Accessibility:** skip link, visible focus, labels and `aria-*` on the form and popups, live status region, `prefers-reduced-motion` support, no horizontal scroll from 1440 px down to 320 px.
@@ -101,7 +107,15 @@ How it behaves:
 - Honeypot: a hidden `website` field; if it is filled the function answers success and sends nothing.
 - Rate limit: 3 messages per IP per 10 minutes, kept in memory of the function instance. It slows bursts but is best effort; add a Vercel Firewall rate-limit rule for a strict limit.
 - CORS: `Access-Control-Allow-Origin` is returned only for an allowed origin; others get 403.
-- Errors from Resend are logged by status only (no keys, no message text).
+- When Resend refuses a message the function logs its status, error name and reason (no keys, no visitor text) and answers `provider_rejected`; network failures answer `send_failed`.
+
+## Troubleshooting the contact form
+- Open `https://<your-site>/api/contact` in a browser: it answers `{"ok":true,"configured":true,...}` or lists the **names** of missing variables (never values).
+- `not_configured` (503): a variable is missing, or the project was not redeployed after adding it. Variables apply only to new deployments.
+- `forbidden` (403): `ALLOWED_ORIGIN` does not match the address you opened the site from (scheme + host, no path, no trailing slash).
+- `provider_rejected` (502): Resend refused the message. Typical reasons: `CONTACT_FROM` is on a domain that is not verified, or you use the test sender `onboarding@resend.dev` while `CONTACT_TO` is not the e-mail of the Resend account. Vercel runtime logs show Resend's reason (`Resend rejected the message 403 validation_error ...`).
+- Without a verified domain use `CONTACT_FROM=onboarding@resend.dev` and `CONTACT_TO=<the e-mail you registered at Resend with>`.
+- If `/api/contact` shows a Vercel login page instead of JSON, Deployment Protection is covering that address: open the production domain, or relax protection in Project → Settings → Deployment Protection.
 
 ## Editing content
 - **Projects:** `src/data/projects.ts` (EN and RU text, stack, links). Screenshots go to `public/projects/<id>/` and are listed in `src/data/shots.ts`; every screenshot name needs a `shot.<name>` caption in both dictionaries (the build checks this).

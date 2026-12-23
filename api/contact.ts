@@ -12,7 +12,9 @@ const LIMITS = { nameMax: 80, emailMax: 120, messageMin: 10, messageMax: 2000 } 
 const RATE = { windowMs: 10 * 60 * 1000, max: 3 } as const; // per IP, per instance
 const MAX_BODY = 10_000; // bytes
 
-type ErrorCode = "bad_request" | "invalid" | "forbidden" | "rate_limited" | "not_configured" | "send_failed";
+// not_configured: env vars are missing. provider_rejected: Resend refused (unverified sender domain,
+// recipient not allowed in test mode, bad key). send_failed: network error or Resend outage.
+type ErrorCode = "bad_request" | "invalid" | "forbidden" | "rate_limited" | "not_configured" | "provider_rejected" | "send_failed";
 
 // Best-effort rate limit: memory lives as long as a warm function instance, so it slows
 // bursts but is not a hard guarantee. Use Vercel Firewall rate limiting for a strict one.
@@ -67,6 +69,14 @@ export function OPTIONS(request: Request): Response {
   });
 }
 
+const REQUIRED_ENV = ["RESEND_API_KEY", "CONTACT_TO", "CONTACT_FROM"] as const;
+
+/** GET /api/contact: a safe health check. Shows which variable NAMES are missing, never any value. */
+export function GET(): Response {
+  const missing = REQUIRED_ENV.filter((k) => !process.env[k]);
+  return reply(200, { ok: missing.length === 0, configured: missing.length === 0, missing, allowedOrigin: allowedOrigins().length > 0 }, null);
+}
+
 export async function POST(request: Request): Promise<Response> {
   const { ok, origin } = checkOrigin(request);
   if (!ok) return fail(403, "forbidden", null);
@@ -114,12 +124,14 @@ export async function POST(request: Request): Promise<Response> {
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
-      console.error("Resend rejected the message", res.status); // status only: no keys or personal data in logs
-      return fail(502, "send_failed", origin);
+      // Log what Resend says (error name + its message, e.g. "domain is not verified"), never keys or the visitor's text
+      const info = (await res.json().catch(() => ({}))) as { name?: string; message?: string };
+      console.error("Resend rejected the message", res.status, info.name ?? "", String(info.message ?? "").slice(0, 200));
+      return fail(502, res.status < 500 && res.status !== 429 ? "provider_rejected" : "send_failed", origin);
     }
     return reply(200, { ok: true }, origin);
   } catch {
-    console.error("Resend request failed");
+    console.error("Resend request failed (network or timeout)");
     return fail(502, "send_failed", origin);
   }
 }
