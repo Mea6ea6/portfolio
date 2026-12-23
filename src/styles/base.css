@@ -1,76 +1,124 @@
 /* ===== Base ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: #6fc3f4; }
+:root[data-theme="dark"] { background-color: #0a1650; }
 
 body {
   position: relative;
   max-width: 1080px;
   margin: 0 auto;
   padding: 72px 16px 40px;
-  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-family: "Nunito Variable", Nunito, "Segoe UI", system-ui, sans-serif;
   color: var(--text);
-  background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
-/* Grey spots in the background: without them the glass has nothing to blur */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(128,128,128,.45), transparent 35%),
-    radial-gradient(circle at 85% 45%, rgba(128,128,128,.35), transparent 35%),
-    radial-gradient(circle at 30% 85%, rgba(128,128,128,.35), transparent 40%);
-}
-
 button, .button {
-  font: 600 14px "Inter Variable", Inter, system-ui, sans-serif;
+  font: 800 14px "Nunito Variable", Nunito, "Segoe UI", system-ui, sans-serif;
   color: var(--text);
   border: 0;
   cursor: pointer;
   text-decoration: none;
-  transition: transform .2s ease, background-color .2s, color .2s, rotate .3s;
+  transition: transform .2s ease, background-color .2s, color .2s, rotate .3s, filter .2s;
 }
 
 /* Keyboard focus: clearly visible, in both themes */
-:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+:focus-visible { outline: 3px solid #ffd84a; outline-offset: 3px; box-shadow: 0 0 0 1px var(--accent-dark); }
 dialog :focus-visible { outline-offset: 2px; }
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 99px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 99px; background: var(--aqua); color: #fff; font-weight: 800; text-decoration: none; }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .noscript { padding: 16px; text-align: center; }
 
-/* Glass with blur: only where it is needed (cards get no blur, so the site stays light) */
+/* Frosted glass with blur (used on the few big surfaces; cards use the same look without blur to stay light) */
 .glass {
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(160%);
-  box-shadow: inset 0 1px 0 var(--shine), 0 8px 24px var(--shadow);
+  background: var(--panel);
+  backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid var(--border);
+  box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 10px 28px var(--shadow);
 }
 
-.button { display: inline-block; padding: 12px 18px; border-radius: 99px; background: var(--shadow); line-height: 1.2; text-align: center; }
-.button.primary { background: var(--text); color: var(--bg); }
+/* Glossy gel buttons */
+.button { display: inline-block; padding: 12px 20px; border-radius: 99px; line-height: 1.2; text-align: center; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 4px 10px var(--shadow); }
+.button.primary, .button.go { color: var(--on-accent); text-shadow: 0 1px 2px rgba(0, 50, 100, .55); border-color: rgba(255,255,255,.55); }
+.button.primary { background: var(--aqua); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px var(--aqua-line), 0 5px 14px var(--aqua-glow); }
+.button.go { background: var(--go); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px var(--go-line), 0 5px 14px var(--go-glow); }
 
 /* ===== Section headings ===== */
 section { padding-top: 24px; }
-h2 { margin: 40px 0 4px; text-align: center; font-size: 28px; letter-spacing: -.02em; }
-.sub { margin-bottom: 16px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: balance; }
-.subtitle { margin: 28px 0 12px; font-size: 18px; letter-spacing: -.01em; }
+h2 { margin: 44px 0 6px; text-align: center; font-size: 32px; font-weight: 900; letter-spacing: -.01em; color: var(--text); text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 2px 14px rgba(255,255,255,.7); }
+:root[data-theme="dark"] h2 { text-shadow: 0 2px 16px rgba(60,120,255,.55); }
+.sub { width: fit-content; max-width: 100%; margin: 0 auto 16px; padding: 4px 16px; border-radius: 99px; background: var(--panel-soft); box-shadow: 0 0 0 1px var(--rim); text-align: center; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--text); text-wrap: balance; }
+.subtitle { width: fit-content; margin: 30px 0 12px; padding: 4px 16px; border-radius: 99px; background: var(--panel-soft); box-shadow: 0 0 0 1px var(--rim); font-size: 18px; font-weight: 900; }
 
-footer { margin-top: 64px; padding-top: 8px; text-align: center; font-size: 13px; line-height: 1.7; color: var(--muted); }
+footer { width: fit-content; max-width: 100%; margin: 56px auto 0; padding: 10px 22px; border-radius: 22px; background: var(--panel-soft); box-shadow: 0 0 0 1px var(--rim), 0 6px 18px var(--shadow); text-align: center; font-size: 13px; font-weight: 600; line-height: 1.7; color: var(--text); }
 
-/* ===== Floating background shapes (moved by background.ts) ===== */
-#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+/* ===== Sky, sun, meadow and floating glass (shapes are moved by background.ts) ===== */
+#bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
+  background:
+    radial-gradient(circle at 10% 4%, rgba(255,252,214,1) 0, rgba(255,246,170,.85) 5%, rgba(255,240,150,.28) 16%, transparent 34%),
+    linear-gradient(180deg, #2a9df0 0%, #5cbcf7 34%, #a6e3ff 66%, #e4f8ff 100%); }
+/* sun rays */
+#bg::before { content: ""; position: absolute; inset: -20%; background: conic-gradient(from 100deg at 10% 8%, transparent 0 4deg, rgba(255,255,255,.20) 8deg, transparent 14deg 22deg, rgba(255,255,255,.14) 28deg, transparent 36deg 46deg, rgba(255,255,255,.16) 52deg, transparent 62deg 78deg, rgba(255,255,255,.10) 84deg, transparent 96deg); -webkit-mask-image: radial-gradient(circle at 10% 8%, #000, transparent 70%); mask-image: radial-gradient(circle at 10% 8%, #000, transparent 70%); }
+/* green meadow hills at the bottom of the screen */
+#bg::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 24vh; background:
+    radial-gradient(ellipse 55% 85% at 18% 108%, #5fcf3c 0, #8fe35a 55%, transparent 56%),
+    radial-gradient(ellipse 60% 70% at 62% 112%, #39b54a 0, #62cf4a 58%, transparent 59%),
+    radial-gradient(ellipse 50% 60% at 96% 108%, #7ad94d 0, #a5ec6a 58%, transparent 59%); }
+:root[data-theme="dark"] #bg {
+  background:
+    radial-gradient(circle at 10% 6%, rgba(210,225,255,.95) 0, rgba(150,180,255,.5) 4%, rgba(90,120,230,.22) 14%, transparent 32%),
+    radial-gradient(circle at 70% 12%, rgba(255,255,255,.9) 0 1px, transparent 2px) 0 0 / 173px 137px,
+    radial-gradient(circle at 25% 40%, rgba(255,255,255,.7) 0 1px, transparent 2px) 0 0 / 251px 193px,
+    linear-gradient(180deg, #050b32 0%, #13236b 38%, #2c43a6 70%, #6b63c4 100%); }
+:root[data-theme="dark"] #bg::before { opacity: .5; }
+:root[data-theme="dark"] #bg::after { background:
+    radial-gradient(ellipse 55% 85% at 18% 108%, #0f5a64 0, #17727a 55%, transparent 56%),
+    radial-gradient(ellipse 60% 70% at 62% 112%, #0b3f5a 0, #0f5370 58%, transparent 59%),
+    radial-gradient(ellipse 50% 60% at 96% 108%, #146a63 0, #1b8a7a 58%, transparent 59%); }
+
+.cloud { position: absolute; left: 0; width: 38vw; min-width: 220px; max-width: 520px; aspect-ratio: 3 / 1; opacity: .9; will-change: transform; animation: drift linear infinite;
+  background:
+    radial-gradient(ellipse closest-side at 22% 62%, rgba(255,255,255,.95), rgba(255,255,255,.55) 65%, transparent 100%) 0 0 / 46% 70% no-repeat,
+    radial-gradient(ellipse closest-side at 50% 45%, #fff, rgba(255,255,255,.6) 62%, transparent 100%) 28% 0 / 46% 95% no-repeat,
+    radial-gradient(ellipse closest-side at 70% 62%, rgba(255,255,255,.95), rgba(255,255,255,.5) 65%, transparent 100%) 54% 18% / 46% 72% no-repeat; }
+@keyframes drift { from { transform: translate3d(-60vw, 0, 0); } to { transform: translate3d(110vw, 0, 0); } }
+:root[data-theme="dark"] .cloud { opacity: .16; filter: hue-rotate(200deg); }
+
 .orb { position: absolute; left: 0; top: 0; will-change: transform; }
-/* soft balls: a gradient instead of a blur filter, so they are cheap to draw */
-.orb.sphere { border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--orb-hi), var(--orb-lo) 58%, transparent 71%); }
-.orb.ring { border-radius: 50%; border: 1.5px solid var(--orb-line); background: radial-gradient(circle at 50% 50%, transparent 60%, var(--orb-lo) 100%); opacity: .8; }
-.orb.tile { border-radius: 26%; border: 1px solid var(--orb-line); background: linear-gradient(145deg, var(--orb-hi), var(--orb-lo) 70%, transparent); opacity: .7; }
+/* real-glass bubble: clear centre, bright rim, rainbow edge, a big specular highlight and a small bounce light */
+.orb.bubble { border-radius: 50%; border: 1px solid rgba(255,255,255,.75);
+  background:
+    radial-gradient(ellipse 26% 15% at 30% 20%, rgba(255,255,255,.98), rgba(255,255,255,0) 100%),
+    radial-gradient(circle at 70% 82%, rgba(255,255,255,.5) 0, rgba(255,255,255,0) 16%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 56%, rgba(120,225,255,.30) 80%, rgba(255,255,255,.8) 99%),
+    radial-gradient(circle at 40% 35%, rgba(190,240,255,.20), rgba(70,170,240,.16));
+  box-shadow: inset 0 0 22px rgba(255,255,255,.6), inset -8px -12px 26px rgba(0,160,255,.22), inset 6px 8px 18px rgba(255,255,255,.35), 0 8px 22px rgba(0,90,170,.16); }
+.orb.bubble::after { content: ""; position: absolute; inset: 3%; border-radius: 50%; opacity: .55;
+  background: conic-gradient(from 210deg, rgba(255,90,200,.45), rgba(255,230,90,.45), rgba(90,255,190,.45), rgba(90,170,255,.45), rgba(255,90,200,.45));
+  -webkit-mask-image: radial-gradient(circle, transparent 68%, #000 76%, #000 90%, transparent 100%); mask-image: radial-gradient(circle, transparent 68%, #000 76%, #000 90%, transparent 100%); }
+/* water drop */
+.orb.drop { border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; border: 1px solid rgba(255,255,255,.7);
+  background:
+    radial-gradient(ellipse 22% 14% at 32% 26%, rgba(255,255,255,.98), rgba(255,255,255,0)),
+    radial-gradient(ellipse 60% 40% at 55% 92%, rgba(160,240,255,.6), rgba(255,255,255,0)),
+    linear-gradient(160deg, rgba(190,240,255,.38), rgba(40,150,230,.34));
+  box-shadow: inset 0 0 16px rgba(255,255,255,.6), inset -6px -10px 20px rgba(0,120,220,.3), 0 8px 18px rgba(0,90,170,.18); }
+/* glossy aqua glass sphere */
+.orb.sphere { border-radius: 50%; border: 1px solid rgba(255,255,255,.6);
+  background:
+    radial-gradient(ellipse 60% 34% at 50% 18%, rgba(255,255,255,.95), rgba(255,255,255,.15) 80%, rgba(255,255,255,0)),
+    radial-gradient(circle at 50% 108%, rgba(200,255,255,.9), rgba(80,215,255,.1) 55%),
+    linear-gradient(180deg, #52c6ff, #0b78d6);
+  box-shadow: inset 0 -10px 24px rgba(0,60,160,.35), 0 12px 26px rgba(0,100,200,.28); opacity: .85; }
+.orb.leaf svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0, 90, 40, .22)); }
+:root[data-theme="dark"] .orb.bubble { border-color: rgba(190,225,255,.6); box-shadow: inset 0 0 22px rgba(160,210,255,.45), inset -8px -12px 26px rgba(80,140,255,.4), 0 0 30px rgba(90,160,255,.35); }
+:root[data-theme="dark"] .orb.sphere { opacity: .7; box-shadow: inset 0 -10px 24px rgba(0,20,100,.5), 0 0 34px rgba(80,150,255,.45); }
+:root[data-theme="dark"] .orb.drop { box-shadow: inset 0 0 16px rgba(190,220,255,.5), 0 0 24px rgba(90,160,255,.35); }
 
 /* ===== Appear on scroll (only when JavaScript runs) ===== */
 html.js .reveal { opacity: 0; translate: 0 26px; transition: opacity .7s ease var(--d, 0ms), translate .7s cubic-bezier(.2, .8, .3, 1) var(--d, 0ms), transform .2s ease, background-color .2s; }
 html.js .reveal.in { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; translate: none; } }
-.sub.left { text-align: left; margin-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; translate: none; } .cloud { animation: none; } }
+.sub.left { margin-left: 0; }

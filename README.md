@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="88" alt="Portfolio icon">
 
 # Portfolio
-**Frontend portfolio of Igor Malikov: vanilla TypeScript + Vite, English and Russian, glass UI with light and dark themes.**
+**Frontend portfolio of Igor Malikov: vanilla TypeScript + Vite, English and Russian, in a Frutiger Aero style (glossy glass, sky, bubbles, leaves).**
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-open-111827?style=for-the-badge)](https://portfolio-sigma-liart-35.vercel.app/)
 
@@ -16,7 +16,7 @@
 </div>
 
 ## About
-A single-page personal portfolio: a featured project (Lectern), 22 other projects with screenshot popups, skills, an about section with a timeline tree and document cards, and a contact form. It reuses the visual language of my [wishlist](https://github.com/Mea6ea6/wishlist) site: black and white Swiss style, Inter, glass surfaces, popups that fly out of the tapped card with a 3D tilt. There is no UI framework; everything is TypeScript modules built by Vite.
+A single-page personal portfolio: a featured project (Lectern), 22 other projects with screenshot popups, skills, an about section with a timeline tree and document cards, and a contact form. The look is Frutiger Aero (the 2004-2013 Windows Vista / early iOS era): a bright sky with clouds and a sun, a green meadow, glass bubbles and leaves floating in the background, glossy aqua gel buttons and frosted glass panels with a split reflection. The dark theme is the same scene at dusk. Popups still fly out of the tapped card with a 3D tilt, as on my [wishlist](https://github.com/Mea6ea6/wishlist) site. Everything is drawn with CSS, inline SVG and a little JavaScript; there are no image assets for the decoration. There is no UI framework; everything is TypeScript modules built by Vite.
 
 ## Screenshots
 | Desktop | Mobile |
@@ -29,26 +29,27 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 <img src="docs/screenshots/featured-desktop.png" width="720" alt="Featured project block">
 <img src="docs/screenshots/projects-desktop.png" width="720" alt="Project cards with filters">
 <img src="docs/screenshots/popup-desktop.png" width="720" alt="Project popup with a screenshot gallery">
-<img src="docs/screenshots/popup-dark-ru-desktop.png" width="720" alt="Dark theme, Russian language">
+<img src="docs/screenshots/home-dark-ru-desktop.png" width="720" alt="Dusk (dark) theme, Russian language">
+<img src="docs/screenshots/popup-dark-ru-desktop.png" width="720" alt="Popup in the dark theme, Russian language">
 <img src="docs/screenshots/contact-desktop.png" width="720" alt="Skills and contact form">
 <img src="docs/screenshots/popup-mobile.png" width="200" alt="Popup on mobile">
 
 ## Features
 - **TypeScript, strict.** `npm run build` type-checks (`strict`, `noUncheckedIndexedAccess`) before bundling.
 - **English by default, Russian on a button.** A typed dictionary (`src/i18n/en.ts`, `ru.ts`): the Russian file must have exactly the same keys or the build fails. The choice is stored in `localStorage` and sets `<html lang>`, the title and the meta tags. Russian plural forms use `Intl.PluralRules`.
-- **Light and dark themes** with a no-flash inline script, a glass look and a moving highlight under the active filter and section.
+- **Light (sky) and dark (dusk) themes** with a no-flash inline script, glass panels, aqua gel buttons and a moving aqua drop under the active filter and section. Text always sits on frosted glass panels to stay readable over the busy background.
 - **Projects:** one featured block (Lectern) and a filterable grid. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
 - **Page flow:** hero, skills, about (text, timeline tree, documents), projects, contact. Blocks fade in one after another while scrolling (IntersectionObserver; off with reduced motion).
-- **Animated background:** soft glass-like spheres, rings and tiles drift in random directions (`src/ts/background.ts`, transforms only, fewer shapes on phones, paused in hidden tabs and with reduced motion).
+- **Animated background:** CSS clouds plus glass bubbles, water drops, aqua spheres and SVG leaves drift in random directions (`src/ts/background.ts`; transforms only, no blur filters, fewer shapes on phones, paused in hidden tabs, still with reduced motion).
 - **Documents:** cards with a preview of the first PDF page (`public/docs/*.webp`, made with `pdftoppm`) and a short description.
 - **Dates are computed in the browser:** age (from the birth date), years of experience (from a start date) and the footer year. Nothing to update by hand; see `src/ts/dates.ts`.
 - **Contact form** that posts to a Vercel function (`api/contact.ts`) and sends an e-mail through Resend. Client and server validation, length limits, a honeypot field, per-IP rate limit, CORS limited to the site origin, clear success and error states, and a readable message when the API is not configured.
 - **Accessibility:** skip link, visible focus, labels and `aria-*` on the form and popups, live status region, `prefers-reduced-motion` support, no horizontal scroll from 1440 px down to 320 px.
 - **SEO:** one `<title>`, canonical and Open Graph / Twitter tags with an image.
-- Self-hosted Inter (`@fontsource-variable/inter`): no calls to Google Fonts.
+- Self-hosted Nunito (`@fontsource-variable/nunito`, a rounded humanist sans with Cyrillic): no calls to Google Fonts.
 
 ## Tech stack
-- TypeScript, Vite, plain CSS (modules per area, tokens in `theme.css`)
+- TypeScript, Vite, plain CSS (modules per area, Aero tokens in `theme.css`)
 - Vercel (static hosting + one serverless function), Resend REST API
 - `simple-icons` for skill icons (only the used ones are bundled)
 

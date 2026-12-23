@@ -1,6 +1,7 @@
-// Decorative floating shapes behind the page. Each one drifts in a random direction and turns
-// to another random direction from time to time. Only transforms are animated, and there are
-// fewer shapes on phones; with "reduce motion" they stay still.
+// Frutiger Aero background: drifting clouds (CSS) and floating glass bubbles, water drops, aqua
+// spheres and leaves. Each shape moves in a random direction and turns to another one from time
+// to time. Only transforms are animated; there are fewer shapes on phones; with "reduce motion"
+// everything stands still.
 import { reduceMotion } from "./utils";
 
 interface Orb {
@@ -13,7 +14,14 @@ interface Orb {
   next: number;             // time of the next change of direction, s
 }
 
-const KINDS = ["sphere", "sphere", "ring", "tile", "sphere", "ring", "tile", "sphere"] as const;
+const KINDS = ["bubble", "leaf", "bubble", "drop", "bubble", "leaf", "sphere", "bubble", "drop", "bubble"] as const;
+
+const LEAF_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f58a"/><stop offset=".55" stop-color="#5cc83c"/><stop offset="1" stop-color="#1f8f3a"/></linearGradient>
+  <linearGradient id="lh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <path d="M8 92C6 52 30 14 90 8c2 52-24 84-82 84z" fill="url(#lg)" stroke="#e9ffd0" stroke-opacity=".8" stroke-width="1.5"/>
+  <path d="M8 92C6 52 30 14 90 8c-26 14-56 34-82 84z" fill="url(#lh)"/>
+  <path d="M10 90C36 62 58 40 86 12" fill="none" stroke="#e9ffd0" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/></svg>`;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 export function setupBackground(): void {
@@ -23,7 +31,7 @@ export function setupBackground(): void {
   document.body.prepend(host);
 
   const small = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-  const count = small ? 4 : 8;
+  const count = small ? 5 : 10;
   let w = innerWidth, h = innerHeight;
 
   const heading = (speed: number) => {
@@ -31,14 +39,29 @@ export function setupBackground(): void {
     return [Math.cos(a) * speed, Math.sin(a) * speed] as const;
   };
 
+  // Slow clouds (CSS animation on the compositor; not repeated on phones)
+  for (let i = 0; i < (small ? 2 : 4); i++) {
+    const c = document.createElement("span");
+    c.className = "cloud";
+    c.style.top = `${rand(2, 46)}%`;
+    c.style.animationDuration = `${rand(140, 260)}s`;
+    c.style.animationDelay = `-${rand(0, 200)}s`;
+    c.style.scale = String(rand(0.7, 1.3));
+    host.append(c);
+  }
+
   const orbs: Orb[] = Array.from({ length: count }, (_, i) => {
-    const size = rand(small ? 120 : 110, small ? 260 : 420);
     const el = document.createElement("span");
     el.className = `orb ${KINDS[i % KINDS.length]}`;
-    el.style.width = el.style.height = `${size}px`;
+    const kind = KINDS[i % KINDS.length];
+    const k = small ? 0.75 : 1;
+    const size = k * (kind === "bubble" ? rand(50, 300) : kind === "drop" ? rand(50, 120) : kind === "sphere" ? rand(70, 150) : rand(60, 130));
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    if (kind === "leaf") { el.innerHTML = LEAF_SVG.replace(/id="l([gh])"/g, `id="l$1${i}"`).replace(/url\(#l([gh])\)/g, `url(#l$1${i})`); }
     host.append(el);
     const [tx, ty] = heading(rand(6, 16));
-    return { el, size, x: rand(0, w), y: rand(0, h), vx: tx, vy: ty, tx, ty, rot: rand(0, 360), vr: rand(-4, 4), next: rand(4, 12) };
+    return { el, size, x: rand(0, w), y: rand(0, h), vx: tx, vy: ty, tx, ty, rot: kind === "leaf" ? rand(0, 360) : 0, vr: kind === "leaf" ? rand(-6, 6) : 0, next: rand(4, 12) };
   });
 
   const paint = (o: Orb) => {

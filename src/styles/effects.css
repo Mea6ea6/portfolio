@@ -1,22 +1,19 @@
-/* ===== Hover: things only grow, nothing moves up or down ===== */
+/* ===== Hover: things grow a little and get brighter ===== */
 @media (hover: hover) {
-  .card:hover, .skill:hover, .docCard:hover, .tree .leaf:hover { transform: scale(1.02); background-color: var(--shine); }
-  .card:hover .tag { background: var(--text); color: var(--bg); }
-  .skill:hover svg { transform: rotate(-8deg) scale(1.12); background: var(--text); color: var(--bg); }
-  .feature:hover { background-color: var(--shine); }
+  .card:hover, .skill:hover, .docCard:hover, .tree .leaf:hover { transform: scale(1.02); background: var(--panel), var(--shine); filter: brightness(1.04); }
+  .skill:hover svg { transform: rotate(-8deg) scale(1.12); }
   .feature:hover .feature-shots .s1 { transform: translate(-1.5%, -2%) rotate(-1.5deg); }
   .feature:hover .feature-shots .s2 { transform: translate(1.5%, 2%) rotate(1.5deg); }
 
-  .round:hover { transform: scale(1.1); background-color: var(--shine); }
+  .round:hover { transform: scale(1.1); }
   #theme:hover svg { rotate: 25deg; }
   #lang:hover { transform: scale(1.1) rotate(-8deg); }
 
-  #nav a:not(.active):hover, #filters button:not(.active):hover { background-color: rgba(255, 255, 255, .6); }
-  :root[data-theme="dark"] #nav a:not(.active):hover, :root[data-theme="dark"] #filters button:not(.active):hover { background-color: rgba(255, 255, 255, .16); }
+  #nav a:not(.active):hover, #filters button:not(.active):hover { background-color: rgba(255, 255, 255, .55); }
+  :root[data-theme="dark"] #nav a:not(.active):hover, :root[data-theme="dark"] #filters button:not(.active):hover { background-color: rgba(190, 220, 255, .2); }
 
-  .x:hover { rotate: 90deg; transform: scale(1.1); background: var(--text); color: var(--bg); }
-  .button:not(:disabled):hover { transform: scale(1.04); background: var(--shine); }
-  .button.primary:not(:disabled):hover { background: var(--text); }
+  .x:hover { rotate: 90deg; transform: scale(1.1); }
+  .button:not(:disabled):hover { transform: scale(1.04); filter: brightness(1.07); }
   .stage .nav:hover { transform: scale(1.1); }
   .thumbs button:hover { opacity: 1; }
 }

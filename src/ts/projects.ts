@@ -55,7 +55,7 @@ function renderFeatured(): void {
         ${stackHtml(p)}
         <div class="links">
           <button class="button primary" type="button" data-open>${esc(t("feat.details"))}</button>
-          ${linksHtml({ ...p, download: undefined }).replace(/^<a class="button primary"/, '<a class="button"')}
+          ${linksHtml({ ...p, download: undefined }).replace(/^<a class="button go"/, '<a class="button"')}
         </div>
       </div>
       <div class="feature-shots" aria-hidden="true">${img(a, "s1")}${img(b, "s2")}</div>

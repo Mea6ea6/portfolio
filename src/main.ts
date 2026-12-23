@@ -1,5 +1,5 @@
 // Entry point: connects the modules.
-import "@fontsource-variable/inter";
+import "@fontsource-variable/nunito";
 import "./styles/theme.css";
 import "./styles/base.css";
 import "./styles/header.css";

@@ -14,7 +14,7 @@ const pathOf = (id: string, stem: string) => `/projects/${id}/${stem}.webp`;
 
 export function linksHtml(p: Project): string {
   const out: string[] = [];
-  if (p.live) out.push(`<a class="button primary" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(t("popup.live"))} ↗</a>`);
+  if (p.live) out.push(`<a class="button go" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(t("popup.live"))} ↗</a>`);
   out.push(`<a class="button" href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t("popup.repo"))}</a>`);
   if (p.download) out.push(`<a class="button" href="${esc(p.download)}" rel="noopener">${esc(t("popup.download"))}</a>`);
   return out.join("");

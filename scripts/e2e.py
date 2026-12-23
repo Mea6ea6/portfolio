@@ -83,7 +83,7 @@ try:
         cap1 = page.locator("#popup figcaption").inner_text()
         page.click("#popup .next"); cap2 = page.locator("#popup figcaption").inner_text()
         check(cap1 != cap2, f"gallery next: '{cap1}' -> '{cap2}'")
-        check(page.locator("#popup a.button.primary").get_attribute("href").startswith("https://"), "live link present")
+        check(page.locator("#popup a.button.go").get_attribute("href").startswith("https://"), "live link present")
         page.keyboard.press("Escape"); page.wait_for_timeout(600)
         check(not d.is_visible(), "Esc closes popup")
         # popup of a source-only project
@@ -94,7 +94,7 @@ try:
         # featured Lectern
         page.click(".feature [data-open]"); expect(d).to_be_visible()
         check(page.locator("#popupTitle").inner_text() == "Lectern" and page.locator("#popup .thumbs button").count() == 6, "Lectern popup with 6 screenshots")
-        check("lectern-wheat.vercel.app" in page.locator("#popup a.primary").get_attribute("href"), "Lectern live link")
+        check("lectern-wheat.vercel.app" in page.locator("#popup a.go").get_attribute("href"), "Lectern live link")
         page.keyboard.press("Escape"); page.wait_for_timeout(600)
         check(page.locator('.card[data-id="lectern"]').count() == 0, "Lectern is not a normal card")
         check(page.locator('.card[data-id="wishlist"]').count() == 1, "Wishlist is a normal card")
