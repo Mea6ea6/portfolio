@@ -8,16 +8,13 @@
 .about-body { grid-column: 1 / -1; display: grid; gap: 14px; margin-top: 6px; }
 .about-cols { columns: 2; column-gap: 32px; }
 .about-cols p { break-inside: avoid; margin-bottom: 14px; }
-.about-body p, .about-body blockquote { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
+.about-body p { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
 .about-body p { position: relative; padding-left: 22px; }
 /* small aqua gem as a bullet */
 .about-body p::before { content: ""; position: absolute; left: 0; top: .62em; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(ellipse 40% 30% at 35% 28%, #fff, rgba(255,255,255,0)), linear-gradient(180deg, #55c9ff, #0b86dc); box-shadow: 0 0 0 1px var(--aqua-line), 0 2px 5px var(--aqua-glow); }
 .about-body strong { font-weight: 900; color: var(--accent-dark); }
 :root[data-theme="dark"] .about-body strong, :root[data-theme="dark"] .about-text strong { color: #bfe6ff; }
 .about-text strong { font-weight: 900; color: var(--accent-dark); }
-/* the last paragraph is a pull-quote */
-.about-body blockquote { position: relative; padding: 16px 22px 16px 60px; border-radius: 22px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim), inset 4px 0 0 var(--go-line); font-size: 16px; font-weight: 700; }
-.about-body blockquote::before { content: "\201C"; position: absolute; left: 16px; top: -2px; font-size: 64px; line-height: 1; font-weight: 900; color: var(--go-line); }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
 .facts div { padding: 8px 12px; border-radius: 14px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim); }
 .facts dt { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -28,7 +25,7 @@
   box-shadow: inset 0 0 20px rgba(255,255,255,.6), 0 0 0 1px var(--rim), 0 12px 28px var(--shadow); }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; background: var(--chip); }
 @media (max-width: 860px) { .about-cols { columns: 1; } }
-@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .about-side { order: -1; } .ring { max-width: 200px; } .about-body { order: 2; } .about-body blockquote { padding-left: 52px; } }
+@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .about-side { order: -1; } .ring { max-width: 200px; } .about-body { order: 2; } }
 
 /* ===== Timeline as a tree: a water-blue trunk in the middle, a branch and a glass-bubble node for every entry ===== */
 .tree { --trunk: linear-gradient(to bottom, transparent, #34c1f5 6%, #3fb83d 94%, transparent); position: relative; display: grid; gap: 14px; list-style: none; padding: 8px 0; }

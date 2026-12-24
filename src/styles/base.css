@@ -7,7 +7,7 @@ body {
   position: relative;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 76px 16px 40px;
+  padding: 8px 16px 40px;
   font-family: "Nunito Variable", Nunito, "Segoe UI", system-ui, sans-serif;
   color: var(--text);
   -webkit-text-size-adjust: 100%;

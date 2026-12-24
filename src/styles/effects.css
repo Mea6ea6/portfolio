@@ -1,8 +1,7 @@
-/* ===== Hover: things grow a little and get brighter ===== */
+/* ===== Hover: things lift and grow a little (no white veil, no brightening: text contrast stays) ===== */
 @media (hover: hover) {
   .card, .skill { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
   .card:hover, .skill:hover { transform: translateY(-3px) scale(1.015); }
-  .card:hover::after, .skill:hover::after { opacity: 1; }
   /* the timeline card only lifts (no veil over the text, no scale): text stays crisp and the branch stub stays attached */
   .tree .leaf:hover { transform: translateY(-3px); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 22px var(--shadow); }
   .skill:hover svg { transform: rotate(-8deg) scale(1.12); }
@@ -13,8 +12,8 @@
   #theme:hover svg { rotate: 25deg; }
   #lang:hover { transform: scale(1.1) rotate(-8deg); }
 
-  #nav a:not(.active):hover, #filters button:not(.active):hover { background-color: rgba(255, 255, 255, .55); }
-  :root[data-theme="dark"] #nav a:not(.active):hover, :root[data-theme="dark"] #filters button:not(.active):hover { background-color: rgba(190, 220, 255, .2); }
+  #nav a:not(.active):hover, #filters button:not(.active):hover { background-color: rgba(30, 130, 220, .14); }
+  :root[data-theme="dark"] #nav a:not(.active):hover, :root[data-theme="dark"] #filters button:not(.active):hover { background-color: rgba(90, 150, 255, .28); }
 
   .x:hover { rotate: 90deg; transform: scale(1.1); }
   .button:not(:disabled):hover { transform: scale(1.04); }
@@ -38,14 +37,13 @@ button, .button, .card, .skill, #nav a { touch-action: manipulation; -webkit-tap
 .x:active { rotate: 90deg; }
 /* Nav pill items and filter chips */
 #nav a:active, #filters button:active, .thumbs button:active { transform: translateY(1px) scale(.95); }
-/* Cards and skills: a gentle dip, the gloss veil fades */
+/* Cards and skills: a gentle dip */
 .card:active, .skill:active { transform: translateY(1px) scale(.985); }
-.card:active::after, .skill:active::after { opacity: 0; }
 #theme:active svg { rotate: 60deg; }
 
 /* Ripple: a glow ring that grows out of a pressed primary button (class set by main.ts on pointerdown) */
 .button.primary, .button.go { position: relative; }
-.button.primary::after, .button.go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 0 12px var(--aqua-glow); opacity: 0; pointer-events: none; }
+.button.primary::after, .button.go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--aqua-line); box-shadow: 0 0 12px var(--aqua-glow); opacity: 0; pointer-events: none; }
 .button.go::after { box-shadow: 0 0 12px var(--go-glow); }
 .button.ping::after { animation: ping .55s ease-out; }
 @keyframes ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.9); } }

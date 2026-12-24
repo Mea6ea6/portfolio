@@ -186,6 +186,8 @@ try:
                 pg = c2.new_page(); pg.goto(URL, wait_until="networkidle")
                 over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(over <= 0, f"no horizontal scroll at {w}px {lang} (overflow {over})")
+                nv = pg.evaluate("(()=>{const n=document.querySelector('#nav');const a=[...n.querySelectorAll('a')].pop().getBoundingClientRect();const r=n.getBoundingClientRect();return [a.right, r.right, n.scrollWidth - n.clientWidth]})()")
+                check(nv[2] <= 1 and nv[0] <= nv[1] + 1, f"all five nav items fit at {w}px {lang} {nv}")
                 pg.locator("#cards .card").first.click(); pg.wait_for_timeout(600)
                 dw = pg.evaluate("(()=>{const r=document.querySelector('#popup').getBoundingClientRect();return [r.left,r.right,innerWidth]})()")
                 check(dw[0] >= 0 and dw[1] <= dw[2] + 1, f"popup fits at {w}px")
