@@ -128,7 +128,7 @@ export function setupContact(): void {
 function setupCopyMail(): void {
   const btn = $<HTMLButtonElement>("#copyMail");
   const note = $("#copyNote");
-  const address = $<HTMLAnchorElement>("#mailLink").href.replace(/^mailto:/, "");
+  const address = btn.dataset.copy ?? "";
   let timer = 0;
   btn.addEventListener("click", async () => {
     let ok = true;
@@ -147,13 +147,13 @@ function setupCopyMail(): void {
     btn.dataset.i18n = "contact.copied";
     btn.classList.add("done");
     note.textContent = t("contact.copied");
-    applyI18n(btn.parentElement ?? document);
+    applyI18n(btn);
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       btn.dataset.i18n = "contact.copy";
       btn.classList.remove("done");
       note.textContent = "";
-      applyI18n(btn.parentElement ?? document);
+      applyI18n(btn);
     }, 1800);
   });
 }

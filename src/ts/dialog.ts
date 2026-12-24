@@ -32,11 +32,18 @@ function fly(dialog: FlyDialog, back: boolean): Animation | null {
   });
 }
 
+/** While a popup is open the page behind it stops moving (class on <html> for CSS, event for the background script). */
+function setModal(on: boolean): void {
+  document.documentElement.classList.toggle("modal", on);
+  document.dispatchEvent(new CustomEvent("modal", { detail: on }));
+}
+
 export function openDialog(dialog: FlyDialog, source: HTMLElement): void {
   askMotion();
   window.addEventListener("deviceorientation", onTilt);
   dialog.source = source;
   dialog.showModal();
+  setModal(true);
   fly(dialog, false);
   // A card disappears from the list and leaves an empty place; buttons stay where they are
   if (source.classList.contains("card")) source.style.visibility = "hidden";
@@ -61,6 +68,7 @@ export function setupDialog(dialog: FlyDialog, { onClose }: { onClose?: () => vo
       dialog.source.style.visibility = "";
       dialog.source.focus({ preventScroll: true }); // focus goes back to what opened the popup
     }
+    setModal(false);
     tilt(dialog, 0, 0);
     window.removeEventListener("deviceorientation", onTilt); // the sensor is needed only while a popup is open
     onClose?.();

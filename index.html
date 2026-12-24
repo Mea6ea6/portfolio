@@ -40,13 +40,12 @@
 <body>
   <a class="skip" href="#main" data-i18n="skip"></a>
 
-  <button id="lang" class="glass round" type="button"><b data-lang-label></b></button>
-  <button id="theme" class="glass round" type="button" data-i18n-attr="aria-label:theme.toggle">
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>
-  </button>
-
   <div class="first">
+    <button id="lang" class="glass round" type="button"><b data-lang-label></b></button>
+    <button id="theme" class="glass round" type="button" data-i18n-attr="aria-label:theme.toggle">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>
+    </button>
   <header class="glass">
     <h1><span class="title" data-i18n="hero.title"></span><span class="name" data-i18n="hero.name"></span></h1>
     <p class="role" data-i18n="hero.role"></p>
@@ -57,6 +56,7 @@
       <a class="button" href="/docs/resume.pdf" download data-i18n="hero.cta.resume"></a>
     </p>
   </header>
+  <ul class="stats" id="heroStats" aria-label="Highlights" data-i18n-attr="aria-label:stats.label"></ul>
   </div>
 
   <div id="navBox" class="glass bar dock">
@@ -83,14 +83,18 @@
           <p class="caption" id="aboutCaption"></p>
           <p class="lead" id="aboutP1"></p>
           <dl class="facts" id="aboutFacts"></dl>
-          <p id="aboutP2"></p>
-          <p id="aboutP3"></p>
-          <p id="aboutP4"></p>
-          <p id="aboutP5"></p>
         </div>
         <aside class="about-side">
           <div class="ring"><img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo"></div>
         </aside>
+        <div class="about-body">
+          <div class="about-cols">
+            <p id="aboutP2"></p>
+            <p id="aboutP3"></p>
+            <p id="aboutP4"></p>
+          </div>
+          <blockquote id="aboutP5"></blockquote>
+        </div>
       </div>
 
       <h3 class="subtitle" data-i18n="timeline.title"></h3>
@@ -118,13 +122,6 @@
     <section id="contact" aria-labelledby="contactTitle">
       <h2 id="contactTitle" data-i18n="contact.title"></h2>
       <p class="sub" data-i18n="contact.sub"></p>
-      <div class="reach" role="group" aria-labelledby="reachLabel">
-        <span id="reachLabel" class="reach-label" data-i18n="contact.reach"></span>
-        <a class="button" id="mailLink" href="mailto:igor.sergeevich.814@gmail.com">igor.sergeevich.814@gmail.com</a>
-        <button class="button" type="button" id="copyMail" data-i18n="contact.copy"></button>
-        <a class="button" href="https://t.me/mea6ea6" target="_blank" rel="noopener">Telegram</a>
-        <span class="visually-hidden" id="copyNote" role="status" aria-live="polite"></span>
-      </div>
       <form id="contactForm" class="panel" novalidate>
         <div class="field">
           <label for="cName" data-i18n="contact.name"></label>
@@ -149,7 +146,10 @@
         <div class="send wide">
           <button class="button primary" type="submit" id="cSend"><span data-i18n="contact.send"></span></button>
           <a class="button" href="https://github.com/Mea6ea6" target="_blank" rel="noopener" data-i18n="contact.github"></a>
+          <button class="button" type="button" id="copyMail" data-copy="igor.sergeevich.814@gmail.com" title="igor.sergeevich.814@gmail.com" data-i18n="contact.copy"></button>
+          <a class="button" href="https://t.me/mea6ea6" target="_blank" rel="noopener">Telegram</a>
         </div>
+        <p class="mail wide"><a id="mailLink" href="mailto:igor.sergeevich.814@gmail.com">igor.sergeevich.814@gmail.com</a><span class="visually-hidden" id="copyNote" role="status" aria-live="polite"></span></p>
         <p class="status wide" id="cStatus" role="status" aria-live="polite"></p>
       </form>
     </section>

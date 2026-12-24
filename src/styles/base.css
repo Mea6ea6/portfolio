@@ -1,13 +1,13 @@
 /* ===== Base ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 8px; background: #6fc3f4; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: #6fc3f4; }
 :root[data-theme="dark"] { background-color: #0a1650; }
 
 body {
   position: relative;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 72px 16px 104px;
+  padding: 76px 16px 40px;
   font-family: "Nunito Variable", Nunito, "Segoe UI", system-ui, sans-serif;
   color: var(--text);
   -webkit-text-size-adjust: 100%;
@@ -125,3 +125,8 @@ html.js .reveal.in { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; translate: none; } .cloud { animation: none; } }
 .sub.left { margin-left: 0; }
 
+
+/* While a popup is open nothing moves behind it: clouds and the pulse are paused, no layer hints are kept */
+html.modal .cloud { animation-play-state: paused; will-change: auto; }
+html.modal .orb { will-change: auto; }
+html.modal .tree .now .node::after { animation-play-state: paused; }

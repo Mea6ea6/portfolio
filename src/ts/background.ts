@@ -103,5 +103,6 @@ export function setupBackground(): void {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   reduceMotion.addEventListener("change", () => (reduceMotion.matches ? stop() : start()));
   addEventListener("resize", () => { w = innerWidth; h = innerHeight; });
+  document.addEventListener("modal", (e) => ((e as CustomEvent<boolean>).detail ? stop() : start())); // a popup is open: nothing moves behind it
   start();
 }

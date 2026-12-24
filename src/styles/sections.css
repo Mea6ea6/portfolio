@@ -1,12 +1,23 @@
 /* ===== About: text on the left, a fixed photo in a glass ring on the right (nothing moves) ===== */
-.bio { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; padding: 28px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
-.about-text { max-width: 62ch; }
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 8px 32px; align-items: start; padding: 28px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
 .about-text h3 { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
 .about-text .caption { margin: 4px 0 16px; font-weight: 800; color: var(--accent-dark); }
 :root[data-theme="dark"] .about-text .caption { color: var(--accent); }
 .about-text .lead { font-size: 18px; font-weight: 700; line-height: 1.55; }
-.about-text p:not(.caption):not(.lead) { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
-.about-text p + p { margin-top: 12px; }
+/* The rest of the text runs under the facts and the photo over the full width of the card */
+.about-body { grid-column: 1 / -1; display: grid; gap: 14px; margin-top: 6px; }
+.about-cols { columns: 2; column-gap: 32px; }
+.about-cols p { break-inside: avoid; margin-bottom: 14px; }
+.about-body p, .about-body blockquote { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
+.about-body p { position: relative; padding-left: 22px; }
+/* small aqua gem as a bullet */
+.about-body p::before { content: ""; position: absolute; left: 0; top: .62em; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(ellipse 40% 30% at 35% 28%, #fff, rgba(255,255,255,0)), linear-gradient(180deg, #55c9ff, #0b86dc); box-shadow: 0 0 0 1px var(--aqua-line), 0 2px 5px var(--aqua-glow); }
+.about-body strong { font-weight: 900; color: var(--accent-dark); }
+:root[data-theme="dark"] .about-body strong, :root[data-theme="dark"] .about-text strong { color: #bfe6ff; }
+.about-text strong { font-weight: 900; color: var(--accent-dark); }
+/* the last paragraph is a pull-quote */
+.about-body blockquote { position: relative; padding: 16px 22px 16px 60px; border-radius: 22px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim), inset 4px 0 0 var(--go-line); font-size: 16px; font-weight: 700; }
+.about-body blockquote::before { content: "\201C"; position: absolute; left: 16px; top: -2px; font-size: 64px; line-height: 1; font-weight: 900; color: var(--go-line); }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
 .facts div { padding: 8px 12px; border-radius: 14px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim); }
 .facts dt { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -16,17 +27,19 @@
   background: radial-gradient(ellipse 30% 16% at 30% 12%, rgba(255,255,255,.95), rgba(255,255,255,0)), radial-gradient(circle at 14% 84%, rgba(255,120,200,.28), rgba(255,120,200,0) 30%), radial-gradient(circle at 88% 20%, rgba(120,255,200,.30), rgba(120,255,200,0) 30%), radial-gradient(circle, rgba(255,255,255,0) 60%, rgba(120,225,255,.4) 82%, rgba(255,255,255,.85) 100%);
   box-shadow: inset 0 0 20px rgba(255,255,255,.6), 0 0 0 1px var(--rim), 0 12px 28px var(--shadow); }
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; background: var(--chip); }
-@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 20px; } .about-side { order: -1; } .ring { max-width: 200px; } .facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .about-cols { columns: 1; } }
+@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .about-side { order: -1; } .ring { max-width: 200px; } .about-body { order: 2; } .about-body blockquote { padding-left: 52px; } }
 
 /* ===== Timeline as a tree: a water-blue trunk in the middle, a branch and a glass-bubble node for every entry ===== */
 .tree { --trunk: linear-gradient(to bottom, transparent, #34c1f5 6%, #3fb83d 94%, transparent); position: relative; display: grid; gap: 14px; list-style: none; padding: 8px 0; }
 .tree::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 5px; translate: -50% 0; border-radius: 5px; background: var(--trunk); box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 0 12px rgba(60,190,240,.6); }
 .tree li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.tree .leaf { position: relative; transition: transform .45s cubic-bezier(.2, .7, .2, 1); grid-column: 1; margin-right: 38px; padding: 14px 16px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 8px 18px var(--shadow); text-align: right; }
+.tree .leaf { position: relative; transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; grid-column: 1; margin-right: 38px; padding: 14px 16px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 8px 18px var(--shadow); text-align: right; }
 .tree li:nth-child(even) .leaf { grid-column: 2; margin: 0 0 0 38px; text-align: left; }
 /* the branch from the trunk to the card */
-.tree .leaf::after { content: ""; position: absolute; top: 50%; right: -38px; width: 38px; height: 4px; translate: 0 -50%; border-radius: 4px; background: linear-gradient(90deg, #8de0ff, #4bc4f2); box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
-.tree li:nth-child(even) .leaf::after { right: auto; left: -38px; }
+/* (it belongs to the list item, not to the card: it stays put while the card lifts on hover) */
+.tree li::before { content: ""; position: absolute; top: 50%; right: 50%; width: 38px; height: 4px; translate: 0 -50%; border-radius: 4px; background: linear-gradient(90deg, #8de0ff, #4bc4f2); box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
+.tree li:nth-child(even)::before { right: auto; left: 50%; }
 .tree .node { position: absolute; top: 50%; left: 50%; z-index: 1; width: 24px; height: 24px; translate: -50% -50%; border-radius: 50%; border: 1px solid #fff;
   background: radial-gradient(ellipse 36% 22% at 34% 24%, #fff, rgba(255,255,255,0)), radial-gradient(circle at 50% 110%, #c8f4ff, rgba(120,220,255,.2) 60%), linear-gradient(180deg, #55c9ff, #0b86dc);
   box-shadow: inset 0 -3px 6px rgba(0,60,160,.35), 0 0 0 1px var(--aqua-line), 0 3px 10px var(--aqua-glow); }
@@ -42,7 +55,7 @@
   .tree::before { left: 14px; }
   .tree li, .tree li:nth-child(even) { grid-template-columns: 1fr; padding-left: 44px; }
   .tree .leaf, .tree li:nth-child(even) .leaf { grid-column: 1; margin: 0; text-align: left; }
-  .tree .leaf::after, .tree li:nth-child(even) .leaf::after { left: -30px; right: auto; width: 30px; }
+  .tree li::before, .tree li:nth-child(even)::before { left: 14px; right: auto; width: 30px; }
   .tree .node { left: 14px; }
 }
 
@@ -79,10 +92,9 @@
 .status[data-kind="fail"]::before { content: "! "; font-weight: 900; }
 @media (max-width: 600px) { .panel { grid-template-columns: 1fr; padding: 16px; } }
 
-/* Direct contacts above the form */
-.reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 16px; max-width: 760px; }
-.reach-label { flex: 0 0 100%; width: fit-content; margin: 0 auto 2px; padding: 4px 14px; border-radius: 99px; background: var(--chip); font-weight: 900; font-size: 13px; color: var(--text); }
-.reach { row-gap: 10px; }
-.reach .button { max-width: 100%; overflow-wrap: anywhere; }
-.reach .button.done { color: var(--on-accent); background: var(--go); }
+/* Direct contacts live in the form's button row; the address is also shown as a small caption */
+.mail { margin-top: -4px; font-size: 12px; font-weight: 800; }
+.mail a { color: var(--accent-dark); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .mail a { color: var(--accent); }
+.send .button.done { color: var(--on-accent); background: var(--go); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

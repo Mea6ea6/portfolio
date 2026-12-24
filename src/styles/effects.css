@@ -2,8 +2,9 @@
 @media (hover: hover) {
   .card, .skill { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
   .card:hover, .skill:hover { transform: translateY(-3px) scale(1.015); }
-  .card:hover::after, .skill:hover::after, .tree .leaf:hover::before { opacity: 1; }
-  .tree .leaf:hover { transform: translateY(-3px) scale(1.015); will-change: transform; }
+  .card:hover::after, .skill:hover::after { opacity: 1; }
+  /* the timeline card only lifts (no veil over the text, no scale): text stays crisp and the branch stub stays attached */
+  .tree .leaf:hover { transform: translateY(-3px); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 22px var(--shadow); }
   .skill:hover svg { transform: rotate(-8deg) scale(1.12); }
   .feature:hover .feature-shots .s1 { transform: translate(-1.5%, -2%) rotate(-1.5deg); }
   .feature:hover .feature-shots .s2 { transform: translate(1.5%, 2%) rotate(1.5deg); }
@@ -38,8 +39,8 @@ button, .button, .card, .skill, #nav a { touch-action: manipulation; -webkit-tap
 /* Nav pill items and filter chips */
 #nav a:active, #filters button:active, .thumbs button:active { transform: translateY(1px) scale(.95); }
 /* Cards and skills: a gentle dip, the gloss veil fades */
-.card:active, .skill:active, .tree .leaf:active { transform: translateY(1px) scale(.985); }
-.card:active::after, .skill:active::after, .tree .leaf:active::before { opacity: 0; }
+.card:active, .skill:active { transform: translateY(1px) scale(.985); }
+.card:active::after, .skill:active::after { opacity: 0; }
 #theme:active svg { rotate: 60deg; }
 
 /* Ripple: a glow ring that grows out of a pressed primary button (class set by main.ts on pointerdown) */

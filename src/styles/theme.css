@@ -17,6 +17,7 @@
   --chip: rgba(30, 150, 230, .12);
   --shine: rgba(255, 255, 255, .96);    /* hover fill */
   --popup: rgba(244, 252, 255, .82);
+  --popup-solid: rgba(240, 251, 255, .97);
   --edge: rgba(140, 215, 255, .95);
   --dim: rgba(4, 50, 100, .38);
 
@@ -43,6 +44,7 @@
   --chip: rgba(160, 200, 255, .16);
   --shine: rgba(190, 220, 255, .30);
   --popup: rgba(16, 32, 96, .84);
+  --popup-solid: rgba(14, 28, 88, .97);
   --edge: rgba(10, 24, 80, .95);
   --dim: rgba(0, 4, 30, .55);
   color-scheme: dark;

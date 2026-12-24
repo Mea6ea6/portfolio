@@ -1,11 +1,12 @@
 // Parts of the page that depend on the date or on data: age, experience, timeline, skills, footer.
 import { skills } from "../data/skills";
+import { projects } from "../data/projects";
 import { BIRTH_DATE, EXPERIENCE_START, currentYear, yearsSince } from "./dates";
 import { onLangChange, plural, t, type Key } from "./i18n";
 import { pauseOffscreen, reveal } from "./reveal";
 import { docPages } from "../data/docPages";
 import { openDocument, type DocKey } from "./projectPopup";
-import { $, esc } from "./utils";
+import { $, esc, rich } from "./utils";
 
 type TimelineKey = "college" | "freelance1" | "practicum" | "rau" | "surge" | "freelance2";
 // Years are historical facts, so they are data; "present" is translated.
@@ -35,8 +36,15 @@ function renderDynamic(): void {
   const yearsText = `${years}+ ${plural("unit.exp", years)}`;
   const facts: [Key, string][] = [["about.f1.l", t("about.f1.v")], ["about.f2.l", yearsText], ["about.f3.l", t("about.f3.v")], ["about.f4.l", t("about.f4.v")]];
   $("#aboutFacts").innerHTML = facts.map(([l, v]) => `<div><dt>${esc(t(l))}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const stats: [string, string][] = [
+    [yearsText, t("about.f2.l")],
+    [String(projects.length + 1), t("stats.projects")], // the grid plus the featured Lectern
+    ["Lectern", t("feat.title")],
+    [t("stats.open.v"), t("stats.open.l")],
+  ];
+  $("#heroStats").innerHTML = stats.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join("");
   (["p1", "p2", "p3", "p4", "p5"] as const).forEach((p, i) => {
-    $(`#aboutP${i + 1}`).textContent = t(`about.${p}` as Key, { years: yearsText });
+    $(`#aboutP${i + 1}`).innerHTML = rich(t(`about.${p}` as Key, { years: yearsText }));
   });
 
   $("#footerRights").textContent = t("footer.rights", { year: currentYear() });

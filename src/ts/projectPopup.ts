@@ -31,7 +31,6 @@ interface Sheet {
   stackHtml?: string;
   linksHtml: string;
   hint?: string;
-  tall?: boolean; // portrait pages: a taller stage
 }
 
 function viewerHtml(sh: Sheet): string {
@@ -47,13 +46,14 @@ function viewerHtml(sh: Sheet): string {
     ? `<div class="thumbs" role="group">${sh.images.map((s, i) =>
         `<button type="button" data-i="${i}" aria-label="${esc(t("popup.shot", { n: i + 1, total: sh.images.length }))}"><img src="${s.src}" alt="" loading="lazy" decoding="async" width="${s.w}" height="${s.h}"></button>`).join("")}</div>`
     : "";
-  return `<figure class="viewer${sh.tall ? " tall" : ""}"><div class="stage"><img alt="" decoding="async">${nav}</div><figcaption></figcaption></figure>${thumbs}`;
+  return `<figure class="viewer"><div class="stage"><img alt="" decoding="async">${nav}</div><figcaption></figcaption></figure>${thumbs}`;
 }
 
 function show(sh: Sheet): void {
   const list = sh.images;
   const img = popup.querySelector<HTMLImageElement>(".stage img");
   const cap = popup.querySelector<HTMLElement>("figcaption");
+  const viewer = popup.querySelector<HTMLElement>(".viewer");
   const thumbs = [...popup.querySelectorAll<HTMLButtonElement>(".thumbs button")];
   let index = 0;
   const go = (i: number) => {
@@ -62,6 +62,9 @@ function show(sh: Sheet): void {
     index = (i + list.length) % list.length;
     img.src = s.src; img.width = s.w; img.height = s.h; img.alt = s.alt;
     img.classList.toggle("portrait", s.h > s.w);
+    viewer?.style.setProperty("--ar", String(s.w / s.h)); // the frame takes the shape of the picture
+    const next = list[(index + 1) % list.length];
+    if (next && list.length > 1) new Image().src = next.src; // the next picture is already loaded when it is needed
     if (cap) cap.textContent = `${s.caption} · ${index + 1}/${list.length}`;
     thumbs.forEach((b, n) => b.setAttribute("aria-current", String(n === index)));
   };
@@ -119,7 +122,7 @@ export function openDocument(key: DocKey, source: HTMLElement): void {
     images: pages.map((p, i) => ({ src: `/docs/${key}/${i + 1}.webp`, w: p.w, h: p.h, alt: `${name}: ${t("popup.page", { n: i + 1, total: pages.length })}`, caption: t("popup.page", { n: i + 1, total: pages.length }) })),
     about: t(`doc.${key}.about` as Key),
     linksHtml: `<a class="button primary" href="${PDF[key]}" download>${esc(t("popup.download"))} ↓</a><a class="button" href="${PDF[key]}" target="_blank" rel="noopener">${esc(t("popup.openPdf"))} ↗</a>`,
-    tall: pages.some((p) => p.h > p.w),
+    
   }, source);
 }
 
