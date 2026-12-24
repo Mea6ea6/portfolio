@@ -78,3 +78,11 @@
 .status[data-kind="ok"]::before { content: "✓ "; }
 .status[data-kind="fail"]::before { content: "! "; font-weight: 900; }
 @media (max-width: 600px) { .panel { grid-template-columns: 1fr; padding: 16px; } }
+
+/* Direct contacts above the form */
+.reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 16px; max-width: 760px; }
+.reach-label { flex: 0 0 100%; width: fit-content; margin: 0 auto 2px; padding: 4px 14px; border-radius: 99px; background: var(--chip); font-weight: 900; font-size: 13px; color: var(--text); }
+.reach { row-gap: 10px; }
+.reach .button { max-width: 100%; overflow-wrap: anywhere; }
+.reach .button.done { color: var(--on-accent); background: var(--go); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

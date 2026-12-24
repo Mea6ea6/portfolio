@@ -17,7 +17,7 @@ import { setupNav } from "./ts/nav";
 import { setupProjects } from "./ts/projects";
 import { setupProjectPopup } from "./ts/projectPopup";
 import { setupTheme } from "./ts/theme";
-import { $ } from "./ts/utils";
+import { $, calm } from "./ts/utils";
 
 const langButton = $<HTMLButtonElement>("#lang");
 function paintLangButton(): void {
@@ -39,3 +39,13 @@ setupContact();
 paintLangButton();
 onLangChange(paintLangButton);
 langButton.addEventListener("click", () => setLang(getLang() === "en" ? "ru" : "en"));
+
+// Press ripple: a glow ring grows out of a pressed primary button (the pointer works for mouse, touch and pen)
+document.addEventListener("pointerdown", (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLElement>(".button.primary, .button.go");
+  if (!btn || btn.matches(":disabled") || calm()) return;
+  btn.classList.remove("ping");
+  void btn.offsetWidth; // restart the animation if it is still running
+  btn.classList.add("ping");
+  btn.addEventListener("animationend", () => btn.classList.remove("ping"), { once: true });
+}, { passive: true });

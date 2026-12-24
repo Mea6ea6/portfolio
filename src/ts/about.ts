@@ -11,10 +11,10 @@ type TimelineKey = "college" | "freelance1" | "practicum" | "rau" | "surge" | "f
 // Years are historical facts, so they are data; "present" is translated.
 const timeline: { key: TimelineKey; from: number; to: number | null }[] = [
   { key: "college", from: 2021, to: 2023 },
-  { key: "freelance1", from: 2021, to: 2023 },
+  { key: "freelance1", from: 2019, to: 2023 },
   { key: "practicum", from: 2023, to: 2024 },
   { key: "rau", from: 2023, to: null },
-  { key: "surge", from: 2024, to: 2025 },
+  { key: "surge", from: 2023, to: 2025 },
   { key: "freelance2", from: 2024, to: null },
 ];
 

@@ -21,12 +21,38 @@
   .thumbs button:hover { opacity: 1; }
 }
 
-/* Press: every button sinks a little (comes after hover, so it wins) */
-.card:active, .skill:active, .button:active, .x:active, #nav a:active, #filters button:active, .round:active, .thumbs button:active { transform: scale(.94); }
+/* ===== Press: buttons sink, then spring back (transform, opacity and box-shadow only) ===== */
+/* The release uses an overshooting curve; the press itself is almost instant */
+button, .button, .card, .skill, #nav a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.button, .x, .round, .stage .nav, #nav a, #filters button { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s, background-color .2s, color .2s, opacity .2s; }
+.button:active, .x:active, .round:active, .stage .nav:active, #nav a:active, #filters button:active, .card:active, .skill:active { transition-duration: .06s; }
+
+/* Secondary glass buttons: pushed in, the white top gloss is gone */
+.button:not(:disabled):active { transform: translateY(2px) scale(.965); box-shadow: inset 0 3px 9px rgba(0, 60, 120, .3), 0 0 0 1px var(--rim), 0 1px 2px var(--shadow); }
+/* Primary aqua and green gel buttons */
+.button.primary:not(:disabled):active { box-shadow: inset 0 3px 10px rgba(0, 50, 120, .5), 0 0 0 1px var(--aqua-line), 0 1px 5px var(--aqua-glow); }
+.button.go:not(:disabled):active { box-shadow: inset 0 3px 10px rgba(0, 70, 20, .5), 0 0 0 1px var(--go-line), 0 1px 5px var(--go-glow); }
+/* Round gel buttons: close, arrows, language, theme */
+.x:active, .round:active, #lang:active, .stage .nav:active { transform: translateY(1px) scale(.91); box-shadow: inset 0 3px 8px rgba(0, 50, 120, .45), 0 0 0 1px var(--aqua-line), 0 1px 4px var(--aqua-glow); }
+.x:active { rotate: 90deg; }
+/* Nav pill items and filter chips */
+#nav a:active, #filters button:active, .thumbs button:active { transform: translateY(1px) scale(.95); }
+/* Cards and skills: a gentle dip, the gloss veil fades */
+.card:active, .skill:active, .tree .leaf:active { transform: translateY(1px) scale(.985); }
+.card:active::after, .skill:active::after, .tree .leaf:active::before { opacity: 0; }
 #theme:active svg { rotate: 60deg; }
+
+/* Ripple: a glow ring that grows out of a pressed primary button (class set by main.ts on pointerdown) */
+.button.primary, .button.go { position: relative; }
+.button.primary::after, .button.go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 0 12px var(--aqua-glow); opacity: 0; pointer-events: none; }
+.button.go::after { box-shadow: 0 0 12px var(--go-glow); }
+.button.ping::after { animation: ping .55s ease-out; }
+@keyframes ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.9); } }
 
 /* Reduce motion: no animation or smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .button.ping::after { animation: none; }
+  .button:active, .x:active, .round:active, .stage .nav:active, .card:active { rotate: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

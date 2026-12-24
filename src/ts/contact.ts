@@ -121,4 +121,39 @@ export function setupContact(): void {
 
   paint();
   onLangChange(paint);
+  setupCopyMail();
+}
+
+/** "Copy e-mail" button: copies the address, shows "copied" for a moment. */
+function setupCopyMail(): void {
+  const btn = $<HTMLButtonElement>("#copyMail");
+  const note = $("#copyNote");
+  const address = $<HTMLAnchorElement>("#mailLink").href.replace(/^mailto:/, "");
+  let timer = 0;
+  btn.addEventListener("click", async () => {
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      // Old browsers or no permission: select the address in the link so it can be copied by hand
+      ok = false;
+      const range = document.createRange();
+      range.selectNodeContents($("#mailLink"));
+      const sel = getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+    }
+    if (!ok) return;
+    btn.dataset.i18n = "contact.copied";
+    btn.classList.add("done");
+    note.textContent = t("contact.copied");
+    applyI18n(btn.parentElement ?? document);
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.dataset.i18n = "contact.copy";
+      btn.classList.remove("done");
+      note.textContent = "";
+      applyI18n(btn.parentElement ?? document);
+    }, 1800);
+  });
 }
