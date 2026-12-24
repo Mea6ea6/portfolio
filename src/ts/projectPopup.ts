@@ -1,6 +1,7 @@
-// Popup of one project: screenshots, description, stack and links. Also used by the featured block.
+// One popup for projects and documents: screenshot / page gallery, description, links.
 import type { Project } from "../data/projects";
 import { shots } from "../data/shots";
+import { docPages } from "../data/docPages";
 import { openDialog, setupDialog, type FlyDialog } from "./dialog";
 import { loc, t, type Key } from "./i18n";
 import { $, esc } from "./utils";
@@ -9,7 +10,6 @@ const popup = $<FlyDialog>("#popup");
 export const kindLabel = (p: Project) => t(`kind.${p.kind}`);
 export const stackHtml = (p: Project) => `<ul class="stack" aria-label="${esc(t("popup.stack"))}">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
-const captionOf = (stem: string): string => t(`shot.${stem}` as Key);
 const pathOf = (id: string, stem: string) => `/projects/${id}/${stem}.webp`;
 
 export function linksHtml(p: Project): string {
@@ -20,62 +20,107 @@ export function linksHtml(p: Project): string {
   return out.join("");
 }
 
-function viewerHtml(p: Project): string {
-  const list = shots[p.id];
-  if (!list?.length) {
-    return `<figure class="viewer noshot"><img class="glyph" src="/projects/${esc(p.id)}.svg" alt="" width="64" height="64"></figure>`;
+/** What the popup needs, whatever it shows. */
+interface Sheet {
+  title: string;
+  tag: string;
+  images: { src: string; w: number; h: number; alt: string; caption: string }[];
+  glyph?: string;
+  about: string;
+  points?: string[];
+  stackHtml?: string;
+  linksHtml: string;
+  hint?: string;
+  tall?: boolean; // portrait pages: a taller stage
+}
+
+function viewerHtml(sh: Sheet): string {
+  if (!sh.images.length) {
+    return `<figure class="viewer noshot"><img class="glyph" src="${esc(sh.glyph ?? "")}" alt="" width="64" height="64"></figure>`;
   }
-  const many = list.length > 1;
+  const many = sh.images.length > 1;
   const nav = many
     ? `<button class="nav prev" type="button" aria-label="${esc(t("popup.prev"))}">‹</button>
        <button class="nav next" type="button" aria-label="${esc(t("popup.next"))}">›</button>`
     : "";
   const thumbs = many
-    ? `<div class="thumbs" role="group">${list.map((s, i) =>
-        `<button type="button" data-i="${i}" aria-label="${esc(t("popup.shot", { n: i + 1, total: list.length }))}"><img src="${pathOf(p.id, s.stem)}" alt="" loading="lazy" width="${s.w}" height="${s.h}"></button>`).join("")}</div>`
+    ? `<div class="thumbs" role="group">${sh.images.map((s, i) =>
+        `<button type="button" data-i="${i}" aria-label="${esc(t("popup.shot", { n: i + 1, total: sh.images.length }))}"><img src="${s.src}" alt="" loading="lazy" decoding="async" width="${s.w}" height="${s.h}"></button>`).join("")}</div>`
     : "";
-  return `<figure class="viewer"><div class="stage"><img alt="" decoding="async">${nav}</div><figcaption></figcaption></figure>${thumbs}`;
+  return `<figure class="viewer${sh.tall ? " tall" : ""}"><div class="stage"><img alt="" decoding="async">${nav}</div><figcaption></figcaption></figure>${thumbs}`;
 }
 
-export function openProject(p: Project, source: HTMLElement): void {
-  const list = shots[p.id] ?? [];
-  const points = p.highlights ? `<ul class="points">${p.highlights.map((h) => `<li>${esc(loc(h))}</li>`).join("")}</ul>` : "";
-  popup.innerHTML = `
-    <button class="x" type="button" aria-label="${esc(t("popup.close"))}">✕</button>
-    <div class="head"><h3 id="popupTitle">${esc(p.name)}</h3><span class="tag">${esc(kindLabel(p))}</span></div>
-    ${viewerHtml(p)}
-    <p class="about">${esc(loc(p.about))}</p>
-    ${points}
-    ${stackHtml(p)}
-    <div class="links">${linksHtml(p)}</div>
-    ${p.live ? "" : `<p class="hint">${esc(t("popup.noLive"))}</p>`}`;
-
+function show(sh: Sheet): void {
+  const list = sh.images;
   const img = popup.querySelector<HTMLImageElement>(".stage img");
   const cap = popup.querySelector<HTMLElement>("figcaption");
   const thumbs = [...popup.querySelectorAll<HTMLButtonElement>(".thumbs button")];
   let index = 0;
-  const show = (i: number) => {
+  const go = (i: number) => {
     const s = list[(i + list.length) % list.length];
     if (!s || !img) return;
     index = (i + list.length) % list.length;
-    img.src = pathOf(p.id, s.stem);
-    img.width = s.w; img.height = s.h;
-    img.alt = `${p.name}: ${captionOf(s.stem)}`;
+    img.src = s.src; img.width = s.w; img.height = s.h; img.alt = s.alt;
     img.classList.toggle("portrait", s.h > s.w);
-    if (cap) cap.textContent = `${captionOf(s.stem)} · ${index + 1}/${list.length}`;
+    if (cap) cap.textContent = `${s.caption} · ${index + 1}/${list.length}`;
     thumbs.forEach((b, n) => b.setAttribute("aria-current", String(n === index)));
   };
-  if (img) show(0);
-  popup.querySelector(".prev")?.addEventListener("click", () => show(index - 1));
-  popup.querySelector(".next")?.addEventListener("click", () => show(index + 1));
-  thumbs.forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.i))));
+  if (img) go(0);
+  popup.querySelector(".prev")?.addEventListener("click", () => go(index - 1));
+  popup.querySelector(".next")?.addEventListener("click", () => go(index + 1));
+  thumbs.forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.i))));
   popup.onkeydown = (e) => {
     if (list.length < 2 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
-    if ((e.target as HTMLElement).closest("input,textarea")) return;
-    show(index + (e.key === "ArrowRight" ? 1 : -1));
+    go(index + (e.key === "ArrowRight" ? 1 : -1));
   };
+}
+
+function open(sh: Sheet, source: HTMLElement): void {
+  const points = sh.points?.length ? `<ul class="points">${sh.points.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
+  popup.innerHTML = `
+    <div class="xbar"><button class="x" type="button" aria-label="${esc(t("popup.close"))}">✕</button></div>
+    <div class="head"><h3 id="popupTitle">${esc(sh.title)}</h3><span class="tag">${esc(sh.tag)}</span></div>
+    ${viewerHtml(sh)}
+    <p class="about">${esc(sh.about)}</p>
+    ${points}
+    ${sh.stackHtml ?? ""}
+    <div class="links">${sh.linksHtml}</div>
+    ${sh.hint ? `<p class="hint">${esc(sh.hint)}</p>` : ""}`;
+  show(sh);
   popup.scrollTop = 0;
   openDialog(popup, source);
+}
+
+export function openProject(p: Project, source: HTMLElement): void {
+  const list = shots[p.id] ?? [];
+  open({
+    title: p.name,
+    tag: kindLabel(p),
+    images: list.map((s) => ({ src: pathOf(p.id, s.stem), w: s.w, h: s.h, alt: `${p.name}: ${t(`shot.${s.stem}` as Key)}`, caption: t(`shot.${s.stem}` as Key) })),
+    glyph: `/projects/${p.id}.svg`,
+    about: loc(p.about),
+    points: p.highlights?.map(loc),
+    stackHtml: stackHtml(p),
+    linksHtml: linksHtml(p),
+    hint: p.live ? undefined : t("popup.noLive"),
+  }, source);
+}
+
+export type DocKey = "resume" | "certEn" | "certRu";
+const PDF: Record<DocKey, string> = { resume: "/docs/resume.pdf", certEn: "/docs/certificate-en.pdf", certRu: "/docs/certificate-ru.pdf" };
+
+/** A document: all pages as images, a short description of the contents and a download button. */
+export function openDocument(key: DocKey, source: HTMLElement): void {
+  const pages = docPages[key] ?? [];
+  const name = t(`doc.${key}`);
+  open({
+    title: name,
+    tag: t("doc.tag"),
+    images: pages.map((p, i) => ({ src: `/docs/${key}/${i + 1}.webp`, w: p.w, h: p.h, alt: `${name}: ${t("popup.page", { n: i + 1, total: pages.length })}`, caption: t("popup.page", { n: i + 1, total: pages.length }) })),
+    about: t(`doc.${key}.about` as Key),
+    linksHtml: `<a class="button primary" href="${PDF[key]}" download>${esc(t("popup.download"))} ↓</a><a class="button" href="${PDF[key]}" target="_blank" rel="noopener">${esc(t("popup.openPdf"))} ↗</a>`,
+    tall: pages.some((p) => p.h > p.w),
+  }, source);
 }
 
 export const setupProjectPopup = (): void => setupDialog(popup);

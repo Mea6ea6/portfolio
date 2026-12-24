@@ -43,7 +43,7 @@ function renderFeatured(): void {
   const pick = (stem: string) => list.find((s) => s.stem === stem);
   const a = pick("library-dark"), b = pick("library-light");
   const img = (s: typeof a, cls: string) =>
-    s ? `<img class="${cls}" src="/projects/${p.id}/${s.stem}.webp" width="${s.w}" height="${s.h}" alt="" decoding="async">` : "";
+    s ? `<img class="${cls}" src="/projects/${p.id}/${s.stem}.webp" width="${s.w}" height="${s.h}" alt="" loading="lazy" decoding="async">` : "";
   const box = $("#featured");
   box.innerHTML = `
     <article class="feature" aria-labelledby="featTitle">

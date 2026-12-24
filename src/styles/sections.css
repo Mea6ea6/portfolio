@@ -1,18 +1,28 @@
-/* ===== About ===== */
-.bio { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; padding: 26px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
-.about-text h3 { font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
-.about-text .caption { margin: 2px 0 14px; font-weight: 800; color: var(--accent-dark); }
+/* ===== About: text on the left, a fixed photo in a glass ring on the right (nothing moves) ===== */
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; padding: 28px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
+.about-text { max-width: 62ch; }
+.about-text h3 { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+.about-text .caption { margin: 4px 0 16px; font-weight: 800; color: var(--accent-dark); }
 :root[data-theme="dark"] .about-text .caption { color: var(--accent); }
-.about-text p:not(.caption) { line-height: 1.65; font-size: 15px; font-weight: 600; }
+.about-text .lead { font-size: 18px; font-weight: 700; line-height: 1.55; }
+.about-text p:not(.caption):not(.lead) { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
 .about-text p + p { margin-top: 12px; }
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid #fff; background: var(--chip); box-shadow: 0 0 0 1px var(--rim), 0 0 0 7px rgba(255,255,255,.35), 0 12px 28px var(--shadow); position: sticky; top: 80px; }
-@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; } .about-side { order: -1; } .photo { max-width: 180px; margin: 0 auto; position: static; } }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.facts div { padding: 8px 12px; border-radius: 14px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim); }
+.facts dt { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.facts dd { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.about-side { display: grid; place-items: start center; }
+.ring { width: 100%; max-width: 280px; aspect-ratio: 1; padding: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9);
+  background: radial-gradient(ellipse 30% 16% at 30% 12%, rgba(255,255,255,.95), rgba(255,255,255,0)), radial-gradient(circle at 14% 84%, rgba(255,120,200,.28), rgba(255,120,200,0) 30%), radial-gradient(circle at 88% 20%, rgba(120,255,200,.30), rgba(120,255,200,0) 30%), radial-gradient(circle, rgba(255,255,255,0) 60%, rgba(120,225,255,.4) 82%, rgba(255,255,255,.85) 100%);
+  box-shadow: inset 0 0 20px rgba(255,255,255,.6), 0 0 0 1px var(--rim), 0 12px 28px var(--shadow); }
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; background: var(--chip); }
+@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 20px; } .about-side { order: -1; } .ring { max-width: 200px; } .facts { grid-template-columns: 1fr 1fr; } }
 
 /* ===== Timeline as a tree: a water-blue trunk in the middle, a branch and a glass-bubble node for every entry ===== */
 .tree { --trunk: linear-gradient(to bottom, transparent, #34c1f5 6%, #3fb83d 94%, transparent); position: relative; display: grid; gap: 14px; list-style: none; padding: 8px 0; }
 .tree::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 5px; translate: -50% 0; border-radius: 5px; background: var(--trunk); box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 0 12px rgba(60,190,240,.6); }
 .tree li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.tree .leaf { position: relative; grid-column: 1; margin-right: 38px; padding: 14px 16px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 8px 18px var(--shadow); text-align: right; }
+.tree .leaf { position: relative; transition: transform .45s cubic-bezier(.2, .7, .2, 1); grid-column: 1; margin-right: 38px; padding: 14px 16px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 8px 18px var(--shadow); text-align: right; }
 .tree li:nth-child(even) .leaf { grid-column: 2; margin: 0 0 0 38px; text-align: left; }
 /* the branch from the trunk to the card */
 .tree .leaf::after { content: ""; position: absolute; top: 50%; right: -38px; width: 38px; height: 4px; translate: 0 -50%; border-radius: 4px; background: linear-gradient(90deg, #8de0ff, #4bc4f2); box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
@@ -21,7 +31,8 @@
   background: radial-gradient(ellipse 36% 22% at 34% 24%, #fff, rgba(255,255,255,0)), radial-gradient(circle at 50% 110%, #c8f4ff, rgba(120,220,255,.2) 60%), linear-gradient(180deg, #55c9ff, #0b86dc);
   box-shadow: inset 0 -3px 6px rgba(0,60,160,.35), 0 0 0 1px var(--aqua-line), 0 3px 10px var(--aqua-glow); }
 .tree .now .node { background: radial-gradient(ellipse 36% 22% at 34% 24%, #fff, rgba(255,255,255,0)), linear-gradient(180deg, #86e86a, #2fa83a); box-shadow: inset 0 -3px 6px rgba(0,80,20,.35), 0 0 0 1px var(--go-line), 0 3px 10px var(--go-glow); }
-.tree .now .node::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #5fd04a; opacity: .5; animation: pulse 2.4s ease-out infinite; }
+.tree .now .node::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #5fd04a; opacity: .5; animation: pulse 2.4s ease-out infinite; animation-play-state: paused; }
+.tree .now.live .node::after { animation-play-state: running; }
 @keyframes pulse { from { scale: .6; opacity: .7; } to { scale: 1.4; opacity: 0; } }
 .tree time { font-size: 12px; font-weight: 900; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
 :root[data-theme="dark"] .tree time { color: var(--accent); }
@@ -35,15 +46,9 @@
   .tree .node { left: 14px; }
 }
 
-/* ===== Documents: cards with a preview of the first page ===== */
-#docList { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; list-style: none; }
-.docCard { display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden; color: var(--text); text-decoration: none; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 8px 20px var(--shadow); }
-.docCard img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: top; background: var(--chip); border-bottom: 1px solid var(--rim); }
-.docBody { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 12px 14px 14px; }
-.docBody strong { font-size: 15px; font-weight: 900; }
-.docBody span { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--muted); }
-.docBody em { margin-top: auto; padding-top: 6px; font-style: normal; font-size: 13px; font-weight: 900; color: var(--accent-dark); }
-:root[data-theme="dark"] .docBody em { color: var(--accent); }
+/* ===== Documents use the same card component as projects ===== */
+#docList { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; list-style: none; }
+.thumb.doc img { object-position: top; }
 
 /* ===== Skills: aqua gel tiles ===== */
 #skillList { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; list-style: none; }

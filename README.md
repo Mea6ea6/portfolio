@@ -38,10 +38,12 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 - **TypeScript, strict.** `npm run build` type-checks (`strict`, `noUncheckedIndexedAccess`) before bundling.
 - **English by default, Russian on a button.** A typed dictionary (`src/i18n/en.ts`, `ru.ts`): the Russian file must have exactly the same keys or the build fails. The choice is stored in `localStorage` and sets `<html lang>`, the title and the meta tags. Russian plural forms use `Intl.PluralRules`.
 - **Light (sky) and dark (dusk) themes** with a no-flash inline script, glass panels, aqua gel buttons and a moving aqua drop under the active filter and section. Text always sits on frosted glass panels to stay readable over the busy background.
-- **Projects:** one featured block (Lectern) and a filterable grid. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
-- **Page flow:** hero, skills, about (text, timeline tree, documents), projects, contact. Blocks fade in one after another while scrolling (IntersectionObserver; off with reduced motion).
+- **Lectern** has its own section with its own heading; **Projects** is a filterable grid of the other repositories. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
+- **Page flow:** hero (exactly one screen high, `100svh`, with the section pill docked at its bottom; the pill then stays fixed at the bottom of the screen), skills, about (static photo, facts, timeline tree, documents), Lectern, projects, contact. Blocks fade in one after another while scrolling (IntersectionObserver; off with reduced motion).
 - **Animated background:** CSS clouds plus glass bubbles, water drops, aqua spheres and SVG leaves drift in random directions (`src/ts/background.ts`; transforms only, no blur filters, fewer shapes on phones, paused in hidden tabs, still with reduced motion).
-- **Documents:** cards with a preview of the first PDF page (`public/docs/*.webp`, made with `pdftoppm`) and a short description.
+- **Documents:** project-style cards (same card component). A card opens the same popup with every PDF page as a webp gallery (`public/docs/<doc>/<n>.webp`, made with `pdftoppm`; sizes in `src/data/docPages.ts`), a short EN/RU description of the contents and a Download button.
+- **Skyline:** a static glass-skyscraper city (`public/city.svg`, lit-window `city-dusk.svg` in the dark theme) stands on the meadow at the bottom of the scene. It is one cached SVG, no animation.
+- **Performance:** 4 drifting shapes on desktop (3 on phones), 2 clouds, no `backdrop-filter` at rest (panels use plain translucent gradients; only the open popup blurs), no `filter` effects on moving things, transform/opacity-only animations, scroll handlers throttled with `requestAnimationFrame`, off-screen pulse animation paused, lazy images with width/height. In headless Chromium a scripted scroll gives a steady 16.7 ms/frame with no long tasks; backdrop-filter elements went from 6 to 1 (the closed dialog) and floating shapes from 10 to 4.
 - **Dates are computed in the browser:** age (from the birth date), years of experience (from a start date) and the footer year. Nothing to update by hand; see `src/ts/dates.ts`.
 - **Contact form** that posts to a Vercel function (`api/contact.ts`) and sends an e-mail through Resend. Client and server validation, length limits, a honeypot field, per-IP rate limit, CORS limited to the site origin, clear success and error states, and a readable message when the API is not configured.
 - **Accessibility:** skip link, visible focus, labels and `aria-*` on the form and popups, live status region, `prefers-reduced-motion` support, no horizontal scroll from 1440 px down to 320 px.
@@ -57,7 +59,8 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 ```
 index.html              page skeleton, meta tags, theme bootstrap script
 api/contact.ts          Vercel function: validation, rate limit, Resend
-public/                 favicon, photo, og.png, resume and certificates, project screenshots
+public/                 favicon, photo, og.png, city.svg, city-dusk.svg, resume and certificates (PDF)
+  docs/<doc>/<n>.webp   every PDF page as an image for the document popup
   projects/<id>/        optimised screenshots (webp) + thumb.webp per project
 src/
   main.ts               entry point
@@ -65,6 +68,7 @@ src/
   i18n/en.ts, ru.ts     typed dictionaries (en defines the keys)
   data/projects.ts      all projects (texts in EN and RU), featured project
   data/shots.ts         screenshot list and sizes (generated)
+  data/docPages.ts      page image sizes of the documents (generated)
   data/skills.ts        skills and icons
   ts/                   i18n, theme, dialog (popup flight), tilt, pill (moving highlight),
                         projects, projectPopup, nav, about, contact, dates, utils

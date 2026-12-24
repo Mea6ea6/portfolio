@@ -2,7 +2,9 @@
 import { skills } from "../data/skills";
 import { BIRTH_DATE, EXPERIENCE_START, currentYear, yearsSince } from "./dates";
 import { onLangChange, plural, t, type Key } from "./i18n";
-import { reveal } from "./reveal";
+import { pauseOffscreen, reveal } from "./reveal";
+import { docPages } from "../data/docPages";
+import { openDocument, type DocKey } from "./projectPopup";
 import { $, esc } from "./utils";
 
 type TimelineKey = "college" | "freelance1" | "practicum" | "rau" | "surge" | "freelance2";
@@ -16,11 +18,11 @@ const timeline: { key: TimelineKey; from: number; to: number | null }[] = [
   { key: "freelance2", from: 2024, to: null },
 ];
 
-interface Doc { key: "resume" | "certEn" | "certRu"; href: string; thumb: string; download: boolean }
+interface Doc { key: DocKey; thumb: string }
 const docs: Doc[] = [
-  { key: "resume", href: "/docs/resume.pdf", thumb: "/docs/resume.webp", download: true },
-  { key: "certEn", href: "/docs/certificate-en.pdf", thumb: "/docs/certificate-en.webp", download: false },
-  { key: "certRu", href: "/docs/certificate-ru.pdf", thumb: "/docs/certificate-ru.webp", download: false },
+  { key: "resume", thumb: "/docs/resume.webp" },
+  { key: "certEn", thumb: "/docs/certificate-en.webp" },
+  { key: "certRu", thumb: "/docs/certificate-ru.webp" },
 ];
 
 let first = true;
@@ -31,6 +33,8 @@ function renderDynamic(): void {
 
   const years = yearsSince(EXPERIENCE_START);
   const yearsText = `${years}+ ${plural("unit.exp", years)}`;
+  const facts: [Key, string][] = [["about.f1.l", t("about.f1.v")], ["about.f2.l", yearsText], ["about.f3.l", t("about.f3.v")], ["about.f4.l", t("about.f4.v")]];
+  $("#aboutFacts").innerHTML = facts.map(([l, v]) => `<div><dt>${esc(t(l))}</dt><dd>${esc(v)}</dd></div>`).join("");
   (["p1", "p2", "p3", "p4", "p5"] as const).forEach((p, i) => {
     $(`#aboutP${i + 1}`).textContent = t(`about.${p}` as Key, { years: yearsText });
   });
@@ -47,15 +51,18 @@ function renderDynamic(): void {
       </div>
     </li>`).join("");
 
-  $("#docList").innerHTML = docs.map((d) => `
-    <li><a class="docCard" href="${d.href}"${d.download ? " download" : ' target="_blank" rel="noopener"'}>
-      <img src="${d.thumb}" alt="" width="520" height="${d.key === "resume" ? 700 : 368}" loading="lazy" decoding="async">
-      <span class="docBody">
-        <strong>${esc(t(`doc.${d.key}`))}</strong>
-        <span>${esc(t(`doc.${d.key}.desc` as Key))}</span>
-        <em>${esc(t(d.download ? "doc.download" : "doc.open"))} ${d.download ? "↓" : "↗"}</em>
-      </span>
-    </a></li>`).join("");
+  const list = $("#docList");
+  list.innerHTML = docs.map((d) => {
+    const n = docPages[d.key]?.length ?? 1;
+    return `<button type="button" class="card" data-doc="${d.key}">
+      <span class="thumb doc"><img src="${d.thumb}" alt="" width="520" height="${d.key === "resume" ? 700 : 368}" loading="lazy" decoding="async"></span>
+      <span class="head"><b>${esc(t(`doc.${d.key}`))}</b><span class="tag">${esc(t("doc.tag"))}</span></span>
+      <span class="about">${esc(t(`doc.${d.key}.desc` as Key))}</span>
+      <span class="tags"><i>#${esc(t("doc.tag"))}</i><i>#${n} ${esc(t("popup.pages"))}</i></span>
+    </button>`;
+  }).join("");
+  list.querySelectorAll<HTMLButtonElement>("[data-doc]").forEach((b) =>
+    b.addEventListener("click", () => openDocument(b.dataset.doc as DocKey, b)));
 
   $("#skillList").innerHTML = skills.map((s) => `
     <li><a class="skill" href="${esc(s.link)}" target="_blank" rel="noopener" title="${esc(t("skills.learn", { name: s.name }))}">
@@ -65,6 +72,7 @@ function renderDynamic(): void {
     </a></li>`).join("");
 
   reveal(document, !first); // a language switch must not replay the animation
+  pauseOffscreen();
 }
 
 export function setupAbout(): void {

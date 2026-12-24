@@ -14,7 +14,7 @@ interface Orb {
   next: number;             // time of the next change of direction, s
 }
 
-const KINDS = ["bubble", "leaf", "bubble", "drop", "bubble", "leaf", "sphere", "bubble", "drop", "bubble"] as const;
+const KINDS = ["bubble", "leaf", "bubble", "drop"] as const; // few shapes: cheap to draw
 
 const LEAF_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
   <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f58a"/><stop offset=".55" stop-color="#5cc83c"/><stop offset="1" stop-color="#1f8f3a"/></linearGradient>
@@ -31,7 +31,7 @@ export function setupBackground(): void {
   document.body.prepend(host);
 
   const small = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-  const count = small ? 5 : 10;
+  const count = small ? 3 : 4;
   let w = innerWidth, h = innerHeight;
 
   const heading = (speed: number) => {
@@ -40,7 +40,7 @@ export function setupBackground(): void {
   };
 
   // Slow clouds (CSS animation on the compositor; not repeated on phones)
-  for (let i = 0; i < (small ? 2 : 4); i++) {
+  for (let i = 0; i < (small ? 1 : 2); i++) {
     const c = document.createElement("span");
     c.className = "cloud";
     c.style.top = `${rand(2, 46)}%`;
@@ -50,12 +50,17 @@ export function setupBackground(): void {
     host.append(c);
   }
 
+  // Static skyline (one SVG image, drawn once)
+  const city = document.createElement("span");
+  city.className = "city";
+  host.prepend(city);
+
   const orbs: Orb[] = Array.from({ length: count }, (_, i) => {
     const el = document.createElement("span");
     el.className = `orb ${KINDS[i % KINDS.length]}`;
     const kind = KINDS[i % KINDS.length];
     const k = small ? 0.75 : 1;
-    const size = k * (kind === "bubble" ? rand(50, 300) : kind === "drop" ? rand(50, 120) : kind === "sphere" ? rand(70, 150) : rand(60, 130));
+    const size = k * (kind === "bubble" ? rand(50, 300) : kind === "drop" ? rand(50, 120) : rand(60, 130));
     el.style.width = `${size}px`;
     el.style.height = `${size}px`;
     if (kind === "leaf") { el.innerHTML = LEAF_SVG.replace(/id="l([gh])"/g, `id="l$1${i}"`).replace(/url\(#l([gh])\)/g, `url(#l$1${i})`); }

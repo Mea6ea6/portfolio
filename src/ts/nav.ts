@@ -31,6 +31,12 @@ export function setupNav(): void {
     shown = found;
     if (found < 0) pill.clear(); else pill.select(found);
   }
-  window.addEventListener("scroll", () => spy(), { passive: true });
+  // One check per frame at most, however many scroll events arrive
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; spy(); });
+  }, { passive: true });
   spy(true);
 }

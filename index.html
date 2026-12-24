@@ -46,6 +46,7 @@
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>
   </button>
 
+  <div class="first">
   <header class="glass">
     <h1><span class="title" data-i18n="hero.title"></span><span class="name" data-i18n="hero.name"></span></h1>
     <p class="role" data-i18n="hero.role"></p>
@@ -56,11 +57,13 @@
       <a class="button" href="/docs/resume.pdf" download data-i18n="hero.cta.resume"></a>
     </p>
   </header>
+  </div>
 
-  <div id="navBox" class="glass bar sticky">
+  <div id="navBox" class="glass bar dock">
     <nav id="nav" data-i18n-attr="aria-label:nav.label">
       <a href="#skills" data-i18n="nav.skills"></a>
       <a href="#about" data-i18n="nav.about"></a>
+      <a href="#lectern" data-i18n="nav.lectern"></a>
       <a href="#projects" data-i18n="nav.projects"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
     </nav>
@@ -74,18 +77,19 @@
     </section>
     <section id="about" aria-labelledby="aboutTitle">
       <h2 id="aboutTitle" data-i18n="about.title"></h2>
-      <div class="bio reveal">
+      <div class="bio">
         <div class="about-text">
           <h3 data-i18n="about.name"></h3>
           <p class="caption" id="aboutCaption"></p>
-          <p id="aboutP1"></p>
+          <p class="lead" id="aboutP1"></p>
+          <dl class="facts" id="aboutFacts"></dl>
           <p id="aboutP2"></p>
           <p id="aboutP3"></p>
           <p id="aboutP4"></p>
           <p id="aboutP5"></p>
         </div>
         <aside class="about-side">
-          <img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo">
+          <div class="ring"><img class="photo" src="/me.webp" width="640" height="640" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:about.photo"></div>
         </aside>
       </div>
 
@@ -97,8 +101,12 @@
       <ul id="docList"></ul>
     </section>
 
-    <section id="projects" aria-labelledby="projectsTitle">
+    <section id="lectern" aria-labelledby="lecternTitle">
+      <h2 id="lecternTitle" data-i18n="feat.title"></h2>
       <div id="featured"></div>
+    </section>
+
+    <section id="projects" aria-labelledby="projectsTitle">
       <h2 id="projectsTitle" data-i18n="projects.title"></h2>
       <p class="sub" data-i18n="projects.sub"></p>
       <div id="filtersBox" class="glass bar">

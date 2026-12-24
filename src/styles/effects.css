@@ -1,6 +1,9 @@
 /* ===== Hover: things grow a little and get brighter ===== */
 @media (hover: hover) {
-  .card:hover, .skill:hover, .docCard:hover, .tree .leaf:hover { transform: scale(1.02); background: var(--panel), var(--shine); filter: brightness(1.04); }
+  .card, .skill { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover, .skill:hover { transform: translateY(-3px) scale(1.015); }
+  .card:hover::after, .skill:hover::after, .tree .leaf:hover::before { opacity: 1; }
+  .tree .leaf:hover { transform: translateY(-3px) scale(1.015); will-change: transform; }
   .skill:hover svg { transform: rotate(-8deg) scale(1.12); }
   .feature:hover .feature-shots .s1 { transform: translate(-1.5%, -2%) rotate(-1.5deg); }
   .feature:hover .feature-shots .s2 { transform: translate(1.5%, 2%) rotate(1.5deg); }
@@ -13,13 +16,13 @@
   :root[data-theme="dark"] #nav a:not(.active):hover, :root[data-theme="dark"] #filters button:not(.active):hover { background-color: rgba(190, 220, 255, .2); }
 
   .x:hover { rotate: 90deg; transform: scale(1.1); }
-  .button:not(:disabled):hover { transform: scale(1.04); filter: brightness(1.07); }
+  .button:not(:disabled):hover { transform: scale(1.04); }
   .stage .nav:hover { transform: scale(1.1); }
   .thumbs button:hover { opacity: 1; }
 }
 
 /* Press: every button sinks a little (comes after hover, so it wins) */
-.card:active, .skill:active, .docCard:active, .button:active, .x:active, #nav a:active, #filters button:active, .round:active, .thumbs button:active { transform: scale(.94); }
+.card:active, .skill:active, .button:active, .x:active, #nav a:active, #filters button:active, .round:active, .thumbs button:active { transform: scale(.94); }
 #theme:active svg { rotate: 60deg; }
 
 /* Reduce motion: no animation or smooth scrolling */
