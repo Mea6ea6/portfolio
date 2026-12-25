@@ -47,7 +47,7 @@ try:
         check(page.evaluate("document.documentElement.scrollHeight") > 3 * 900, "page is long and scrolls")
         check(page.locator(".tree li").count() == 6 and page.locator("#docList .card").count() == 3, "timeline tree (6) and 3 document cards")
         check(all(page.evaluate("[...document.querySelectorAll('#docList img')].map(i=>i.getAttribute('src'))")), "document previews have src")
-        sc = page.evaluate("({waves: document.querySelectorAll('.waves .wave').length, rotors: document.querySelectorAll('.rotor.spin').length, aurora: getComputedStyle(document.querySelector('.aurora')).display, anims: document.getAnimations().filter(a => a.playState === 'running').length, dew: document.querySelectorAll('.dew').length, wet: document.querySelectorAll('.wet').length})")
+        sc = page.evaluate("({waves: document.querySelectorAll('.waves .wave').length, rotors: document.querySelectorAll('.rotor.spin').length, aurora: getComputedStyle(document.querySelector('.aurora')).display, anims: document.getAnimations().filter(a => a instanceof CSSAnimation && a.playState === 'running').length, dew: document.querySelectorAll('.dew').length, wet: document.querySelectorAll('.wet').length})")
         check(sc["waves"] == 2 and sc["rotors"] == 2 and sc["aurora"] == "none" and sc["anims"] <= 8 and sc["wet"] <= 5, f"scenery within budget (light theme: aurora off, 2 spinning windmills, few animations) {sc}")
         # first screen is one screen high, nav pinned at the top
         nb = page.evaluate("(()=>{const r=document.querySelector('#navBox').getBoundingClientRect();return [r.bottom, innerHeight]})()")

@@ -4,7 +4,6 @@
   --muted: #35587c;
   --accent: #1fb2f0;
   --accent-dark: #0a77c4;
-  --leaf: #3fb83d;
   --on-accent: #ffffff;
 
   /* glass: a light top half and a slightly tinted bottom half, the classic "Aero" split reflection */
@@ -15,7 +14,6 @@
   --glow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -14px 26px rgba(120, 210, 255, .20);
   --shadow: rgba(10, 90, 160, .24);
   --chip: rgba(30, 150, 230, .12);
-  --shine: rgba(255, 255, 255, .96);    /* hover fill */
   --popup: rgba(244, 252, 255, .82);
   --popup-solid: rgba(240, 251, 255, .97);
   --sb-track: rgba(255,255,255,.38);
@@ -40,7 +38,6 @@
   --muted: #b6cff2;
   --accent: #5cd0ff;
   --accent-dark: #2a8fe0;
-  --leaf: #7fe06a;
 
   --panel: linear-gradient(180deg, rgba(130,170,255,.30) 0, rgba(80,120,230,.18) 49%, rgba(22,44,130,.30) 51%, rgba(40,76,180,.34) 100%);
   --panel-soft: linear-gradient(180deg, rgba(130,170,255,.24) 0, rgba(80,120,230,.14) 49%, rgba(22,44,130,.24) 51%, rgba(40,76,180,.28) 100%);
@@ -49,7 +46,6 @@
   --glow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -14px 26px rgba(70, 150, 255, .16);
   --shadow: rgba(0, 0, 40, .55);
   --chip: rgba(160, 200, 255, .16);
-  --shine: rgba(190, 220, 255, .30);
   --popup: rgba(16, 32, 96, .84);
   --popup-solid: rgba(14, 28, 88, .97);
   --sb-track: rgba(8,20,70,.55);
