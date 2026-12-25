@@ -44,6 +44,11 @@ process.env.ALLOWED_ORIGIN = ORIGIN;
 
 // 4. validation, header injection, honeypot, bad bodies
 calls = [];
+for (const [i, bad] of ["a@b.co,evil@x.io", "a@b.co\r\nBcc: x@y.z", "a b@c.de", "<a@b.co>"].entries()) {
+  r = await POST(req({ ...good, email: bad }, {}, `7.7.7.${i}`));
+  assert.equal(r.status, 422, `e-mail ${JSON.stringify(bad)} must be rejected, so it never reaches reply_to`);
+}
+assert.equal(calls.length, 0, "nothing is sent for invalid e-mails");
 r = await POST(req({ ...good, name: "", email: "nope", message: "short" }, {}, "6.6.6.6"));
 assert.equal(r.status, 422); assert.deepEqual((await json(r)).fields, ["name", "email", "message"]);
 r = await POST(req({ ...good, message: "x".repeat(2001) }, {}, "6.6.6.7")); assert.equal(r.status, 422);
