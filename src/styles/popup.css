@@ -19,7 +19,6 @@ dialog {
   transform: perspective(900px) rotateX(calc(var(--y) * -2.7deg)) rotateY(calc(var(--x) * 2.7deg));
   transition: transform .15s ease-out;
   touch-action: pan-y; /* the popup scrolls vertically; the tilt follows the finger */
-  scrollbar-width: thin;
 }
 :root[data-theme="dark"] dialog { background-image: radial-gradient(circle at calc(50% + var(--x) * 50%) calc(18% + var(--y) * 30%), rgba(140,180,255,.28), transparent 52%), var(--panel-soft); }
 
@@ -33,8 +32,9 @@ dialog.closing::backdrop { animation: undim .25s ease-in forwards; }
 dialog .head { display: flex; align-items: center; gap: 10px; padding-right: 44px; margin-bottom: 12px; }
 dialog h3 { font-size: 26px; line-height: 1.15; font-weight: 900; letter-spacing: -.01em; }
 dialog p { color: var(--text); line-height: 1.55; font-size: 14px; font-weight: 600; }
-dialog .stack { margin: 14px 0; }
-dialog .links { margin-top: 14px; }
+dialog .stack { margin: 12px 0 0; }
+/* The action buttons stay visible: when the popup has to scroll, this row sticks to the bottom edge */
+dialog .links { position: sticky; bottom: 0; z-index: 2; margin: 8px -20px -20px; padding: 12px 20px 20px; background: linear-gradient(to bottom, transparent, var(--popup-solid) 14px); }
 dialog .hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
 dialog .points { margin: 12px 0 0 18px; font-size: 14px; font-weight: 600; line-height: 1.5; }
 dialog .points li { margin-top: 6px; }
@@ -46,7 +46,7 @@ dialog .points li { margin-top: 6px; }
 .xbar .x { position: absolute; top: -6px; right: -6px; }
 
 /* Screenshot viewer: the frame has exactly the shape of the picture (--ar is set from the image size), as large as the screen allows */
-.viewer { --maxh: min(62dvh, 620px); --ar: 1.6; margin: 0 0 6px; }
+.viewer { --maxh: min(58dvh, 620px); --ar: 1.6; margin: 0 0 6px; }
 .stage { position: relative; width: min(100%, calc(var(--maxh) * var(--ar))); aspect-ratio: var(--ar); margin: 0 auto; border-radius: 20px; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 0 0 1px var(--rim), 0 8px 20px var(--shadow); overflow: hidden; }
 .stage img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .stage .nav { position: absolute; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border-radius: 50%; background: var(--aqua); color: #fff; text-shadow: 0 1px 2px rgba(0,50,100,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px var(--aqua-line), 0 3px 10px var(--aqua-glow); font-size: 24px; line-height: 1; }
@@ -55,7 +55,21 @@ dialog .points li { margin-top: 6px; }
 .viewer figcaption { margin-top: 6px; text-align: center; font-size: 12px; font-weight: 800; color: var(--muted); }
 .viewer.noshot { display: grid; place-items: center; height: 120px; border-radius: 20px; background: var(--chip); }
 .viewer .glyph { width: 64px; height: 64px; border-radius: 16px; }
-.thumbs { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; padding: 4px; overflow-x: auto; scrollbar-width: thin; }
+.thumbs { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; padding: 4px; overflow-x: auto; }
 .thumbs button { flex: none; width: 72px; height: 48px; padding: 0; border-radius: 12px; overflow: hidden; background: var(--chip); border: 2px solid rgba(255,255,255,.8); opacity: .7; outline-offset: 0; transition: opacity .2s, transform .2s; }
 .thumbs button[aria-current="true"] { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 3px 10px var(--aqua-glow); }
 .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* ===== Wide screens: the gallery on the left, the text on the right, so everything fits without scrolling ===== */
+.body { display: block; }
+@media (min-width: 1000px) and (min-height: 600px) {
+  dialog { width: min(1180px, calc(100% - 24px)); padding-top: 16px; }
+  dialog .head { margin-bottom: 10px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .viewer { --maxh: min(calc(100dvh - 250px), 640px); margin-bottom: 4px; }
+  .thumbs { margin-bottom: 0; }
+  .info p.about { font-size: 14px; line-height: 1.5; }
+  dialog .points { margin-top: 8px; }
+  dialog .points li { margin-top: 4px; }
+  dialog .links { margin-top: 4px; padding-top: 10px; }
+}

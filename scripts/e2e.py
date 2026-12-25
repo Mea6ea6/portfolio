@@ -125,10 +125,10 @@ try:
         page.locator("#docList .card").first.click(); expect(d).to_be_visible(); page.wait_for_timeout(700)
         check(page.locator("#popup .thumbs button").count() == 2 and page.locator("#popup a[download]").count() == 1, "document popup: 2 page images + download button")
         check(page.locator("#popup .about").inner_text() != "", "document popup has a description")
-        gw = page.evaluate("(()=>{const p=document.querySelector('#popup').getBoundingClientRect();const s=document.querySelector('#popup .stage').getBoundingClientRect();const cs=getComputedStyle(document.querySelector('#popup'));return [s.left-p.left-parseFloat(cs.paddingLeft)-parseFloat(cs.borderLeftWidth), p.right-s.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)]})()")
+        gw = page.evaluate("(()=>{const p=document.querySelector('#popup .gal').getBoundingClientRect();const s=document.querySelector('#popup .stage').getBoundingClientRect();return [s.left-p.left, p.right-s.right]})()")
         ar = page.evaluate("(()=>{const s=document.querySelector('#popup .stage');const i=s.querySelector('img');const r=s.getBoundingClientRect();return [r.width/r.height, i.naturalWidth/i.naturalHeight, document.documentElement.classList.contains('modal')]})()")
         check(abs(ar[0] - ar[1]) < 0.06 and ar[2], f"viewer fits the picture ({round(ar[0],2)} vs {round(ar[1],2)}) and page is paused (html.modal)")
-        check(abs(gw[0] - gw[1]) < 2, f"gallery edges symmetric (left gap {round(gw[0],1)}, right gap {round(gw[1],1)}; equal)")
+        check(abs(gw[0] - gw[1]) < 2, f"gallery frame is centred in its column (left gap {round(gw[0],1)}, right gap {round(gw[1],1)}; equal)")
         page.click("#popup .x"); page.wait_for_timeout(600)
         page.click(".feature [data-open]"); expect(d).to_be_visible()
         check(page.locator("#popupTitle").inner_text() == "Lectern" and page.locator("#popup .thumbs button").count() == 6, "Lectern popup with 6 screenshots")
@@ -180,6 +180,25 @@ try:
         page.click("#theme")
         check(not [e for e in errors if "api/contact" not in e and "Failed to load resource" not in e], f"no console errors {errors}")
 
+        # --- popups fit common desktop screens: the action buttons are fully visible and nothing needs scrolling
+        for vw, vh in ((1440, 800), (1512, 900), (1920, 1080)):
+            c3 = b.new_context(viewport={"width": vw, "height": vh}); pg = c3.new_page(); pg.goto(URL, wait_until="networkidle")
+            for what in ("Lectern", "regular project"):
+                if what == "Lectern":
+                    pg.evaluate("document.querySelector('#featured').scrollIntoView()"); pg.wait_for_timeout(400); pg.locator("#featured [data-open]").click()
+                else:
+                    pg.evaluate("document.querySelector('#cards').scrollIntoView()"); pg.wait_for_timeout(400); pg.locator("#cards .card").first.click()
+                pg.wait_for_timeout(900)
+                m = pg.evaluate("(()=>{const d=document.querySelector('#popup');const bs=[...d.querySelectorAll('.links .button')].map(x=>x.getBoundingClientRect());const dr=d.getBoundingClientRect();return [d.scrollHeight-d.clientHeight, Math.min(...bs.map(r=>r.top)) >= dr.top, Math.max(...bs.map(r=>r.bottom)) <= Math.min(dr.bottom, innerHeight), bs.length]})()")
+                check(m[0] <= 0 and m[1] and m[2] and m[3] > 0, f"{what} popup fits {vw}x{vh} without scrolling, buttons fully visible {m}")
+                pg.keyboard.press("Escape"); pg.wait_for_timeout(600)
+            c3.close()
+        # phones: the popup may scroll, but the action buttons stay in view (sticky row)
+        c3 = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); pg = c3.new_page(); pg.goto(URL, wait_until="networkidle")
+        pg.evaluate("document.querySelector('#featured').scrollIntoView()"); pg.wait_for_timeout(400); pg.locator("#featured [data-open]").click(); pg.wait_for_timeout(900)
+        m = pg.evaluate("(()=>{const d=document.querySelector('#popup');const r=d.querySelector('.links').getBoundingClientRect();return [r.top >= 0, r.bottom <= innerHeight]})()")
+        check(m[0] and m[1], f"phone popup keeps the action buttons in view while it scrolls {m}")
+        c3.close()
         # --- responsive: no horizontal scroll
         for w in (1440, 1024, 768, 390, 320):
             for lang in ("en", "ru"):

@@ -83,12 +83,16 @@ function open(sh: Sheet, source: HTMLElement): void {
   popup.innerHTML = `
     <div class="xbar"><button class="x" type="button" aria-label="${esc(t("popup.close"))}">✕</button></div>
     <div class="head"><h3 id="popupTitle">${esc(sh.title)}</h3><span class="tag">${esc(sh.tag)}</span></div>
-    ${viewerHtml(sh)}
-    <p class="about">${esc(sh.about)}</p>
-    ${points}
-    ${sh.stackHtml ?? ""}
-    <div class="links">${sh.linksHtml}</div>
-    ${sh.hint ? `<p class="hint">${esc(sh.hint)}</p>` : ""}`;
+    <div class="body">
+      <div class="gal">${viewerHtml(sh)}</div>
+      <div class="info">
+        <p class="about">${esc(sh.about)}</p>
+        ${points}
+        ${sh.stackHtml ?? ""}
+        ${sh.hint ? `<p class="hint">${esc(sh.hint)}</p>` : ""}
+      </div>
+    </div>
+    <div class="links">${sh.linksHtml}</div>`;
   show(sh);
   popup.scrollTop = 0;
   openDialog(popup, source);

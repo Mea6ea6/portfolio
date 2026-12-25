@@ -62,7 +62,7 @@ footer { width: fit-content; max-width: 100%; margin: 56px auto 0; padding: 10px
 /* sun rays */
 #bg::before { content: ""; position: absolute; inset: -20%; background: conic-gradient(from 100deg at 10% 8%, transparent 0 4deg, rgba(255,255,255,.20) 8deg, transparent 14deg 22deg, rgba(255,255,255,.14) 28deg, transparent 36deg 46deg, rgba(255,255,255,.16) 52deg, transparent 62deg 78deg, rgba(255,255,255,.10) 84deg, transparent 96deg); -webkit-mask-image: radial-gradient(circle at 10% 8%, #000, transparent 70%); mask-image: radial-gradient(circle at 10% 8%, #000, transparent 70%); }
 /* glass skyline: one static SVG, drawn once */
-.city { position: absolute; left: 0; right: 0; bottom: 7vh; height: 36vh; background: url("/city.svg") center bottom / cover no-repeat; opacity: .92; }
+.city { position: absolute; left: 0; right: 0; bottom: 0; height: 43vh; background: url("/city.svg") center bottom / cover no-repeat; opacity: .92; }
 :root[data-theme="dark"] .city { background-image: url("/city-dusk.svg"); opacity: 1; }
 /* green meadow hills at the bottom of the screen */
 #bg::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 24vh; background:
@@ -130,3 +130,13 @@ html.js .reveal.in { opacity: 1; translate: 0 0; }
 html.modal .cloud { animation-play-state: paused; will-change: auto; }
 html.modal .orb { will-change: auto; }
 html.modal .tree .now .node::after { animation-play-state: paused; }
+
+/* ===== Scrollbars in the Frutiger Aero look: a slim glass track and an aqua gel thumb ===== */
+/* (Chromium and Safari use ::-webkit-scrollbar; Chrome ignores it when scrollbar-width is set, so Firefox gets its own rule below) */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { border-radius: 99px; background: var(--sb-track); box-shadow: inset 0 0 0 1px var(--sb-edge); }
+::-webkit-scrollbar-thumb { min-height: 48px; min-width: 48px; border: 3px solid transparent; border-radius: 99px; background: var(--sb-thumb) padding-box; box-shadow: inset 0 0 0 1px var(--sb-line), inset 0 2px 0 rgba(255,255,255,.55); }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-h) padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-a) padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: auto; scrollbar-color: var(--sb-color); } }

@@ -18,6 +18,13 @@
   --shine: rgba(255, 255, 255, .96);    /* hover fill */
   --popup: rgba(244, 252, 255, .82);
   --popup-solid: rgba(240, 251, 255, .97);
+  --sb-track: rgba(255,255,255,.38);
+  --sb-edge: rgba(255,255,255,.85);
+  --sb-thumb: linear-gradient(180deg, #7fdcff, #1fa3ec 50%, #0a82d6 52%, #38c4fa);
+  --sb-thumb-h: linear-gradient(180deg, #5fd0ff, #00a2f0 50%, #0077cf 52%, #1fb8f7);
+  --sb-thumb-a: linear-gradient(180deg, #2a9fe0, #0a6fc2);
+  --sb-line: #1a86c9;
+  --sb-color: #2aa4ee rgba(255,255,255,.4);
   --edge: rgba(140, 215, 255, .95);
   --dim: rgba(4, 50, 100, .38);
 
@@ -45,6 +52,13 @@
   --shine: rgba(190, 220, 255, .30);
   --popup: rgba(16, 32, 96, .84);
   --popup-solid: rgba(14, 28, 88, .97);
+  --sb-track: rgba(8,20,70,.55);
+  --sb-edge: rgba(150,190,255,.35);
+  --sb-thumb: linear-gradient(180deg, #8fb4ff, #4a78e8 50%, #3558c8 52%, #5d8cf5);
+  --sb-thumb-h: linear-gradient(180deg, #a3c2ff, #5b8aff 50%, #3f64dc 52%, #6e9bff);
+  --sb-thumb-a: linear-gradient(180deg, #3f64dc, #2a45a8);
+  --sb-line: #8fb4ff;
+  --sb-color: #5b8aff rgba(8,20,70,.55);
   --edge: rgba(10, 24, 80, .95);
   --dim: rgba(0, 4, 30, .55);
   color-scheme: dark;
