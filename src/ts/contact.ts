@@ -135,13 +135,16 @@ function setupCopyMail(): void {
     try {
       await navigator.clipboard.writeText(address);
     } catch {
-      // Old browsers or no permission: select the address in the link so it can be copied by hand
-      ok = false;
-      const range = document.createRange();
-      range.selectNodeContents($("#mailLink"));
-      const sel = getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
+      // Old browsers or no permission: copy through a temporary off-screen field (the address is never shown on the page)
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.append(field);
+      field.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      field.remove();
+      btn.focus({ preventScroll: true });
     }
     if (!ok) return;
     btn.dataset.i18n = "contact.copied";

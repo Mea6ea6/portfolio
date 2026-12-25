@@ -89,9 +89,6 @@
 .status[data-kind="fail"]::before { content: "! "; font-weight: 900; }
 @media (max-width: 600px) { .panel { grid-template-columns: 1fr; padding: 16px; } }
 
-/* Direct contacts live in the form's button row; the address is also shown as a small caption */
-.mail { margin-top: -4px; font-size: 12px; font-weight: 800; }
-.mail a { color: var(--accent-dark); text-decoration: none; overflow-wrap: anywhere; }
-:root[data-theme="dark"] .mail a { color: var(--accent); }
+/* Direct contacts live in the form's button row; the address is only copied by the button, never shown */
 .send .button.done { color: var(--on-accent); background: var(--go); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -70,10 +70,12 @@ try:
         y1 = page.evaluate("[...document.querySelectorAll('#bg .orb')].map(o => o.style.transform).join('|')")
         check(y0 != y1, "background shapes drift")
         page.evaluate("window.scrollTo(0, document.querySelector('#contact').offsetTop - 100)"); page.wait_for_timeout(900)
-        check(page.locator("a[href='mailto:igor.sergeevich.814@gmail.com']").count() == 1 and page.locator("a[href='https://t.me/mea6ea6']").count() == 1, "e-mail (mailto) and Telegram links in Contact")
+        check(page.locator("a[href='https://t.me/mea6ea6']").count() == 1 and page.locator("#copyMail").count() == 1, "Copy e-mail button and Telegram link in Contact")
+        check("igor.sergeevich" not in page.evaluate("document.body.innerText") and not page.evaluate("document.querySelector('#copyMail').title") and "@" not in page.locator("#copyNote").inner_text(), "e-mail address is not shown as text anywhere")
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         page.click("#copyMail"); page.wait_for_timeout(200)
         check(page.evaluate("navigator.clipboard.readText()") == "igor.sergeevich.814@gmail.com" and page.locator("#copyMail.done").count() == 1, "copy e-mail button copies the address and says so")
+        check("igor.sergeevich" not in page.evaluate("document.body.innerText"), "copy feedback does not show the address")
         # Press effect: the primary button sinks while held and springs back
         box = page.locator("#cSend").bounding_box(); page.mouse.move(box["x"] + 20, box["y"] + 10); page.mouse.down(); page.wait_for_timeout(200)
         pressed = page.evaluate("getComputedStyle(document.querySelector('#cSend')).transform")
