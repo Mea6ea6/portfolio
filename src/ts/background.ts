@@ -3,6 +3,7 @@
 // to time. Only transforms are animated; there are fewer shapes on phones; with "reduce motion"
 // everything stands still.
 import { reduceMotion } from "./utils";
+import { setupScenery } from "./scenery";
 
 interface Orb {
   el: HTMLElement;
@@ -54,6 +55,7 @@ export function setupBackground(): void {
   const city = document.createElement("span");
   city.className = "city";
   host.prepend(city);
+  setupScenery(host, small);
 
   const orbs: Orb[] = Array.from({ length: count }, (_, i) => {
     const el = document.createElement("span");

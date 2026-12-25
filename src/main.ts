@@ -7,6 +7,7 @@ import "./styles/cards.css";
 import "./styles/popup.css";
 import "./styles/sections.css";
 import "./styles/effects.css";
+import "./styles/scenery.css";
 
 import { setupBackground } from "./ts/background";
 import { reveal } from "./ts/reveal";

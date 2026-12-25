@@ -56,7 +56,7 @@
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>
     </button>
-  <header class="glass">
+  <header class="glass dew">
     <h1><span class="title" data-i18n="hero.title"></span><span class="name" data-i18n="hero.name"></span></h1>
     <p class="role" data-i18n="hero.role"></p>
     <p class="hello" data-i18n="hero.lead"></p>
@@ -66,7 +66,7 @@
       <a class="button" href="/docs/resume.pdf" download data-i18n="hero.cta.resume"></a>
     </p>
   </header>
-  <ul class="stats" id="heroStats" aria-label="Highlights" data-i18n-attr="aria-label:stats.label"></ul>
+  <ul class="stats wet" id="heroStats" aria-label="Highlights" data-i18n-attr="aria-label:stats.label"></ul>
   </div>
 
   <main id="main">
@@ -77,7 +77,7 @@
     </section>
     <section id="about" aria-labelledby="aboutTitle">
       <h2 id="aboutTitle" data-i18n="about.title"></h2>
-      <div class="bio">
+      <div class="bio dew wet">
         <div class="about-text">
           <h3 data-i18n="about.name"></h3>
           <p class="caption" id="aboutCaption"></p>
@@ -107,7 +107,7 @@
 
     <section id="lectern" aria-labelledby="lecternTitle">
       <h2 id="lecternTitle" data-i18n="feat.title"></h2>
-      <div id="featured"></div>
+      <div id="featured" class="wet"></div>
     </section>
 
     <section id="projects" aria-labelledby="projectsTitle">
@@ -122,7 +122,7 @@
     <section id="contact" aria-labelledby="contactTitle">
       <h2 id="contactTitle" data-i18n="contact.title"></h2>
       <p class="sub" data-i18n="contact.sub"></p>
-      <form id="contactForm" class="panel" novalidate>
+      <form id="contactForm" class="panel wet" novalidate>
         <div class="field">
           <label for="cName" data-i18n="contact.name"></label>
           <input id="cName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cNameErr">

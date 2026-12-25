@@ -47,6 +47,8 @@ try:
         check(page.evaluate("document.documentElement.scrollHeight") > 3 * 900, "page is long and scrolls")
         check(page.locator(".tree li").count() == 6 and page.locator("#docList .card").count() == 3, "timeline tree (6) and 3 document cards")
         check(all(page.evaluate("[...document.querySelectorAll('#docList img')].map(i=>i.getAttribute('src'))")), "document previews have src")
+        sc = page.evaluate("({waves: document.querySelectorAll('.waves .wave').length, rotors: document.querySelectorAll('.rotor.spin').length, aurora: getComputedStyle(document.querySelector('.aurora')).display, anims: document.getAnimations().filter(a => a.playState === 'running').length, dew: document.querySelectorAll('.dew').length, wet: document.querySelectorAll('.wet').length})")
+        check(sc["waves"] == 2 and sc["rotors"] == 2 and sc["aurora"] == "none" and sc["anims"] <= 8 and sc["wet"] <= 5, f"scenery within budget (light theme: aurora off, 2 spinning windmills, few animations) {sc}")
         # first screen is one screen high, nav pinned at the top
         nb = page.evaluate("(()=>{const r=document.querySelector('#navBox').getBoundingClientRect();return [r.bottom, innerHeight]})()")
         check(nb[0] < 90, f"nav pill is pinned at the top of the screen {nb}")
@@ -128,6 +130,8 @@ try:
         gw = page.evaluate("(()=>{const p=document.querySelector('#popup .gal').getBoundingClientRect();const s=document.querySelector('#popup .stage').getBoundingClientRect();return [s.left-p.left, p.right-s.right]})()")
         ar = page.evaluate("(()=>{const s=document.querySelector('#popup .stage');const i=s.querySelector('img');const r=s.getBoundingClientRect();return [r.width/r.height, i.naturalWidth/i.naturalHeight, document.documentElement.classList.contains('modal')]})()")
         check(abs(ar[0] - ar[1]) < 0.06 and ar[2], f"viewer fits the picture ({round(ar[0],2)} vs {round(ar[1],2)}) and page is paused (html.modal)")
+        mo = page.evaluate("[...document.querySelectorAll('.wave, .rotor.spin, .cloud')].map(e => getComputedStyle(e).animationPlayState)")
+        check(len(mo) >= 3 and all(x == "paused" for x in mo), f"scenery animations (waves, windmills, clouds) pause while a popup is open {mo}")
         check(abs(gw[0] - gw[1]) < 2, f"gallery frame is centred in its column (left gap {round(gw[0],1)}, right gap {round(gw[1],1)}; equal)")
         page.click("#popup .x"); page.wait_for_timeout(600)
         page.click(".feature [data-open]"); expect(d).to_be_visible()
