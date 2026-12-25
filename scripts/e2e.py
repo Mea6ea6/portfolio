@@ -193,8 +193,8 @@ try:
                 else:
                     pg.evaluate("document.querySelector('#cards').scrollIntoView()"); pg.wait_for_timeout(400); pg.locator("#cards .card").first.click()
                 pg.wait_for_timeout(900)
-                m = pg.evaluate("(()=>{const d=document.querySelector('#popup');const bs=[...d.querySelectorAll('.links .button')].map(x=>x.getBoundingClientRect());const dr=d.getBoundingClientRect();return [d.scrollHeight-d.clientHeight, Math.min(...bs.map(r=>r.top)) >= dr.top, Math.max(...bs.map(r=>r.bottom)) <= Math.min(dr.bottom, innerHeight), bs.length]})()")
-                check(m[0] <= 0 and m[1] and m[2] and m[3] > 0, f"{what} popup fits {vw}x{vh} without scrolling, buttons fully visible {m}")
+                m = pg.evaluate("(()=>{const d=document.querySelector('#popup');const bs=[...d.querySelectorAll('.links .button')].map(x=>x.getBoundingClientRect());const dr=d.getBoundingClientRect();const th=[...d.querySelectorAll('.thumbs, .stage')].map(x=>x.getBoundingClientRect());const gal=d.querySelector('.gal').getBoundingClientRect();const hit=bs.some(b=>th.some(t=>b.left<t.right&&b.right>t.left&&b.top<t.bottom&&b.bottom>t.top));const right=bs.every(b=>b.left>=gal.right-1)&&Math.max(...bs.map(b=>b.right))>dr.right-60;return [d.scrollHeight-d.clientHeight, Math.min(...bs.map(r=>r.top)) >= dr.top, Math.max(...bs.map(r=>r.bottom)) <= Math.min(dr.bottom, innerHeight), bs.length, !hit, right]})()")
+                check(m[0] <= 0 and m[1] and m[2] and m[3] > 0 and m[4] and m[5], f"{what} popup fits {vw}x{vh} without scrolling, buttons fully visible, bottom-right, not touching the gallery {m}")
                 pg.keyboard.press("Escape"); pg.wait_for_timeout(600)
             c3.close()
         # phones: the popup may scroll, but the action buttons stay in view (sticky row)

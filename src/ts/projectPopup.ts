@@ -91,8 +91,8 @@ function open(sh: Sheet, source: HTMLElement): void {
         ${sh.stackHtml ?? ""}
         ${sh.hint ? `<p class="hint">${esc(sh.hint)}</p>` : ""}
       </div>
-    </div>
-    <div class="links">${sh.linksHtml}</div>`;
+      <div class="links">${sh.linksHtml}</div>
+    </div>`;
   show(sh);
   popup.scrollTop = 0;
   openDialog(popup, source);

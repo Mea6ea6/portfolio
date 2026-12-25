@@ -31,14 +31,15 @@ export function setupScenery(host: HTMLElement, small: boolean): void {
   const far = document.createElement("div");
   far.className = "farland";
   far.innerHTML = `<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="hillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="h1"/><stop offset="1" class="h2"/></linearGradient></defs>
     <path class="hill" d="M0 300V214C170 160 380 196 600 178C820 160 1040 206 1260 166C1400 142 1520 168 1600 158V300Z"/>
-    ${tower(150, 200, 84, "extra")}
-    ${tower(1460, 168, 80, "extra")}
-    ${tower(1040, 188, 58)}
+    ${tower(150, 189, 84, "extra")}
+    ${tower(1460, 159, 80, "extra")}
+    ${tower(1040, 185, 58)}
     ${solarRow(640, 178, 5)}
-    ${solarRow(650, 196, 5, "extra")}
-    ${solarRow(1100, 200, 3, "extra")}
-  </svg>${rotor(150, 200, 84, "extra", !small)}${rotor(1460, 168, 80, "extra", !small)}${rotor(1040, 188, 58)}`;
+    ${solarRow(650, 186, 5, "extra")}
+    ${solarRow(1100, 176, 3, "extra")}
+  </svg>${rotor(150, 189, 84, "extra", !small)}${rotor(1460, 159, 80, "extra", !small)}${rotor(1040, 185, 58)}`;
   host.querySelector(".city")?.after(far);
 
   const aurora = document.createElement("div");
