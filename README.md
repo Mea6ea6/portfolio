@@ -40,7 +40,7 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 - **Light (sky) and dark (dusk) themes** with a no-flash inline script, glass panels, aqua gel buttons and a moving aqua drop under the active filter and section. Text always sits on frosted glass panels to stay readable over the busy background.
 - **Lectern** has its own section with its own heading; **Projects** is a filterable grid of the other repositories. Each card opens a popup that flies out of the card, with a screenshot gallery (arrows, thumbnails, keyboard), description, stack and live/source links. Only public repositories are listed.
 - **Page flow:** hero (exactly one screen high, `100svh`, with a row of highlights: years of experience, project count, Lectern, open to remote; the section pill sits in the header row next to the RU and theme buttons and sticks to the top of the screen when you scroll), skills, about (static photo, facts, timeline tree, documents), Lectern, projects, contact. Blocks fade in one after another while scrolling (IntersectionObserver; off with reduced motion).
-- **Animated background:** CSS clouds plus glass bubbles, water drops, aqua spheres and SVG leaves drift in random directions (`src/ts/background.ts`; transforms only, no blur filters, fewer shapes on phones, paused in hidden tabs, still with reduced motion).
+- **Animated background:** CSS clouds plus glass bubbles, water drops, aqua spheres and SVG leaves drift in random directions (`src/ts/features/background/background.ts`; transforms only, no blur filters, fewer shapes on phones, paused in hidden tabs, still with reduced motion).
 - **Documents:** project-style cards (same card component). A card opens the same popup with every PDF page as a webp gallery (`public/docs/<doc>/<n>.webp`, made with `pdftoppm`; sizes in `src/data/docPages.ts`), a short EN/RU description of the contents and a Download button.
 - **Scrollbars** are styled as slim aqua gel thumbs on a glass track (dusk variant in the dark theme); Firefox uses `scrollbar-color`.
 - **Popup layout:** on wide screens the gallery sits left and the text right, so Lectern and the other popups fit 1440x800 and larger without scrolling; on small screens the popup scrolls and the action buttons stay stuck to its bottom.
@@ -49,7 +49,7 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 - **Scenery (all static SVG/CSS):** far hills with windmills (two slowly turning) and solar panels behind the meadow, two layers of water waves at the bottom, a soft aurora in the dusk theme only, faint wet-floor reflections under the hero highlights, Lectern, About and the contact form, and glossy gel tiles for the skill icons. Motion is transform/opacity only and is paused while a popup is open, while the tab is hidden and with reduced motion; phones get no spinning, no second windmill and no extra solar rows.
 - **Skyline:** a static glass-skyscraper city (`public/city.svg`, lit-window `city-dusk.svg` in the dark theme) stands on the meadow at the bottom of the scene. It is one cached SVG, no animation.
 - **Performance:** 4 drifting shapes on desktop (3 on phones), 2 clouds, no `backdrop-filter` at rest (panels use plain translucent gradients; only the open popup blurs), no `filter` effects on moving things, transform/opacity-only animations, scroll handlers throttled with `requestAnimationFrame`, off-screen pulse animation paused, lazy images with width/height. In headless Chromium a scripted scroll gives a steady 16.7 ms/frame with no long tasks; backdrop-filter elements went from 6 to 1 (the closed dialog) and floating shapes from 10 to 4.
-- **Dates are computed in the browser:** age (from the birth date), years of experience (from `EXPERIENCE_START`, 2019) and the current year. Nothing to update by hand; see `src/ts/dates.ts`.
+- **Dates are computed in the browser:** age (from the birth date), years of experience (from `EXPERIENCE_START`, 2019) and the current year. Nothing to update by hand; see `src/ts/core/dates.ts`.
 - **Direct contacts:** "Copy e-mail" and Telegram buttons sit in the form's button row, the address itself is not shown on the page.
 - **Press effect:** every button sinks when pressed (scale, 2px drop, inset shadow, dimmed gloss) and springs back; primary buttons also send out a glow ring. Transform/opacity/box-shadow only, off with reduced motion; `touch-action: manipulation` removes the tap delay.
 - **Contact form** that posts to a Vercel function (`api/contact.ts`) and sends an e-mail through Resend. Client and server validation, length limits, a honeypot field, per-IP rate limit, CORS limited to the site origin, clear success and error states, and a readable message when the API is not configured.
@@ -98,7 +98,7 @@ docs/                   screenshots used in this README and CODE_REVIEW.md
 vercel.json             framework vite, output dir, security headers
 ```
 
-**Rules of thumb.** `core` knows nothing about features; `ui` holds reusable behaviours; each feature folder exports a `setupX()` (or `renderX()` for data-driven blocks) that `main.ts` or `about.ts` calls. Features may import `core`, `ui`, `i18n` and `data`, never each other except `documents` using the projects popup. CSS files are imported in `main.ts` in cascade order; shared values (font, easing, colours) are variables in `themes/theme.css`.
+**Rules of thumb.** `core` knows nothing about features; `ui` holds reusable behaviours; each feature folder exports a `setupX()` (or `renderX()` for data-driven blocks) that `main.ts` or `about.ts` calls. Features may import `core`, `ui`, `i18n` and `data`, never each other (two exceptions: `documents` opens the projects popup, `hero` reuses the experience text from `about`). CSS files are imported in `main.ts` in cascade order; shared values (font, easing, colours) are variables in `themes/theme.css`.
 
 **How i18n works.** All visible text lives in `src/i18n/en.ts` (the key list) and `ru.ts` (same keys; the build fails if they differ). Static markup uses `data-i18n="key"` (text) or `data-i18n-attr="attr:key"`. Code that builds DOM calls `t("key", { vars })`, `plural("unit.exp", n)` or `loc({ en, ru })` for project texts, and re-renders on `onLangChange`. Wrap a phrase in `**double stars**` inside About texts to make it bold.
 
@@ -148,7 +148,7 @@ How it behaves:
 ## Editing content
 - **Projects:** `src/data/projects.ts` (EN and RU text, stack, links). Screenshots go to `public/projects/<id>/` and are listed in `src/data/shots.ts`; every screenshot name needs a `shot.<name>` caption in both dictionaries (the build checks this).
 - **UI texts, about, timeline:** `src/i18n/en.ts` and `ru.ts`.
-- **Birth date and experience start:** `src/ts/dates.ts`.
+- **Birth date and experience start:** `src/ts/core/dates.ts`.
 - **Site URL for meta tags:** `index.html` (canonical, `og:url`, `og:image`) and `src/config.ts`.
 
 ## Deploy

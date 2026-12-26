@@ -41,7 +41,7 @@ button, .button, .card, .skill, #nav a { touch-action: manipulation; -webkit-tap
 .card:active, .skill:active { transform: translateY(1px) scale(.985); }
 #theme:active svg { rotate: 60deg; }
 
-/* Ripple: a glow ring that grows out of a pressed primary button (class set by main.ts on pointerdown) */
+/* Ripple: a glow ring that grows out of a pressed primary button (class set by ui/ripple.ts on pointerdown) */
 .button.primary, .button.go { position: relative; }
 .button.primary::after, .button.go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--aqua-line); box-shadow: 0 0 12px var(--aqua-glow); opacity: 0; pointer-events: none; }
 .button.go::after { box-shadow: 0 0 12px var(--go-glow); }

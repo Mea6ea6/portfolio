@@ -1,4 +1,4 @@
-/* ===== Sky, sun, meadow and floating glass (shapes are moved by background.ts) ===== */
+/* ===== Sky, sun, meadow and floating glass (shapes are moved by features/background/background.ts) ===== */
 #bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
   background:
     radial-gradient(circle at 74% 112%, transparent 0 56%, rgba(255,90,90,.20) 56.5%, rgba(255,180,60,.20) 58%, rgba(255,245,100,.20) 59.5%, rgba(90,215,120,.20) 61%, rgba(80,170,255,.22) 62.5%, rgba(150,110,255,.20) 64%, transparent 65%),
