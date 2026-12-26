@@ -1,7 +1,7 @@
 // All popups fly the same way: out of the element that was tapped, with a 3D tilt.
 // To make a new popup: add <dialog>, call setupDialog(dialog) once
 // and open it with openDialog(dialog, element_it_flies_from).
-import { calm } from "./utils";
+import { calm } from "../core/motion";
 import { tilt, onTilt, askMotion } from "./tilt";
 
 export type FlyDialog = HTMLDialogElement & { source?: HTMLElement };

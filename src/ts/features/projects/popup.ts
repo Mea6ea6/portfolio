@@ -1,10 +1,10 @@
 // One popup for projects and documents: screenshot / page gallery, description, links.
-import type { Project } from "../data/projects";
-import { shots } from "../data/shots";
-import { docPages } from "../data/docPages";
-import { openDialog, setupDialog, type FlyDialog } from "./dialog";
-import { loc, t, type Key } from "./i18n";
-import { $, esc } from "./utils";
+import type { Project } from "../../../data/projects";
+import { shots } from "../../../data/shots";
+import { docPages } from "../../../data/docPages";
+import { openDialog, setupDialog, type FlyDialog } from "../../ui/dialog";
+import { loc, t, type Key } from "../../../i18n/index";
+import { $, esc } from "../../core/dom";
 
 const popup = $<FlyDialog>("#popup");
 export const kindLabel = (p: Project) => t(`kind.${p.kind}`);

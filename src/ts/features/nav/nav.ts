@@ -1,7 +1,8 @@
 // Sticky section bar: smooth scroll on click and a scroll-spy that moves the drop.
 // Above the first section nothing is active and the drop is hidden.
-import { setupPill } from "./pill";
-import { $, calm } from "./utils";
+import { setupPill } from "../../ui/pill";
+import { $ } from "../../core/dom";
+import { calm } from "../../core/motion";
 
 export function setupNav(): void {
   const links = [...document.querySelectorAll<HTMLAnchorElement>("#nav a")];

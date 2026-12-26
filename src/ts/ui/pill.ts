@@ -1,5 +1,5 @@
 // A glass bar of buttons/links with a moving "drop" under the active one (same idea as the wishlist filters).
-import { calm } from "./utils";
+import { calm } from "../core/motion";
 
 export interface Pill {
   select(index: number, animate?: boolean): void;
@@ -46,18 +46,19 @@ export function setupPill(
   };
   bar.addEventListener("scroll", showEdges, { passive: true });
 
-  function mark(index: number): void {
-    items.forEach((el, i) => {
-      el.classList.toggle("active", i === index);
-      if (i === index) el.setAttribute(activeAttr, "true");
-      else if (activeAttr === "aria-current") el.removeAttribute("aria-current");
-      else el.setAttribute("aria-pressed", "false");
-    });
+  /** Active state of one item: the class for the look, the ARIA attribute for assistive technology. */
+  function setState(el: HTMLElement, on: boolean): void {
+    el.classList.toggle("active", on);
+    if (on) el.setAttribute(activeAttr, "true");
+    else if (activeAttr === "aria-current") el.removeAttribute("aria-current");
+    else el.setAttribute("aria-pressed", "false");
   }
+
+  const mark = (index: number): void => items.forEach((el, i) => setState(el, i === index));
 
   function clear(): void {
     bar.classList.add("idle");
-    items.forEach((el) => { el.classList.remove("active"); el.removeAttribute("aria-current"); if (activeAttr === "aria-pressed") el.setAttribute("aria-pressed", "false"); });
+    items.forEach((el) => setState(el, false));
   }
 
   function select(index: number, animate = true): void {

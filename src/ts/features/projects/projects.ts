@@ -1,11 +1,11 @@
 // Featured block (Lectern), filter bar and project cards.
-import { featured, projects, type Kind, type Project } from "../data/projects";
-import { shots } from "../data/shots";
-import { applyI18n, loc, onLangChange, t } from "./i18n";
-import { setupPill } from "./pill";
-import { kindLabel, linksHtml, openProject, stackHtml } from "./projectPopup";
-import { revealCards } from "./reveal";
-import { $, esc } from "./utils";
+import { featured, projects, type Kind, type Project } from "../../../data/projects";
+import { shots } from "../../../data/shots";
+import { applyI18n, loc, onLangChange, t } from "../../../i18n/index";
+import { setupPill } from "../../ui/pill";
+import { kindLabel, linksHtml, openProject, stackHtml } from "./popup";
+import { revealCards } from "../../ui/reveal";
+import { $, esc } from "../../core/dom";
 
 type Filter = "all" | Kind;
 const filters: Filter[] = ["all", "app", "multipage", "landing", "course"];

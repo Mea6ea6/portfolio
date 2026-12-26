@@ -1,5 +1,5 @@
 // 3D tilt of popups: by finger or mouse, and by the phone's motion sensors.
-import { calm } from "./utils";
+import { calm } from "../core/motion";
 
 let start: { beta: number; gamma: number } | null = null; // how the phone was held when the popup opened
 

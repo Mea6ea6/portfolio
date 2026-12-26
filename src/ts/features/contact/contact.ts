@@ -1,12 +1,10 @@
 // Contact form: client-side validation, POST to /api/contact, success and error states.
-import { CONTACT_ENDPOINT, LIMITS } from "../config";
-import { applyI18n, onLangChange, t, type Key } from "./i18n";
-import { $ } from "./utils";
+import { CONTACT_ENDPOINT, LIMITS } from "../../../config";
+import { applyI18n, onLangChange, t } from "../../../i18n";
+import { $ } from "../../core/dom";
+import { setupCopyMail } from "./copyMail";
+import { isField, requiredError, validateFields, type Field, type Msg } from "./validate";
 
-type Field = "name" | "email" | "message";
-interface Msg { key: Key; vars?: Record<string, string | number> }
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const API_ERRORS = ["rate_limited", "not_configured", "provider_rejected", "forbidden", "invalid", "send_failed"] as const;
 type ApiError = (typeof API_ERRORS)[number];
 const isApiError = (v: unknown): v is ApiError => (API_ERRORS as readonly unknown[]).includes(v);
@@ -46,19 +44,6 @@ export function setupContact(): void {
     send.setAttribute("aria-busy", String(statusMsg?.kind === "busy"));
   }
 
-  function validate(): Partial<Record<Field, Msg>> {
-    const name = inputs.name.value.trim();
-    const email = inputs.email.value.trim();
-    const message = inputs.message.value.trim();
-    const e: Partial<Record<Field, Msg>> = {};
-    if (!name) e.name = { key: "contact.err.name" };
-    else if (name.length > LIMITS.nameMax) e.name = { key: "contact.err.nameLong" };
-    if (!EMAIL_RE.test(email) || email.length > LIMITS.emailMax) e.email = { key: "contact.err.email" };
-    if (message.length < LIMITS.messageMin) e.message = { key: "contact.err.message", vars: { min: LIMITS.messageMin } };
-    else if (message.length > LIMITS.messageMax) e.message = { key: "contact.err.messageLong", vars: { max: LIMITS.messageMax } };
-    return e;
-  }
-
   // Clear a field's error as soon as the reader edits it
   (Object.keys(inputs) as Field[]).forEach((f) =>
     inputs[f].addEventListener("input", () => {
@@ -70,7 +55,7 @@ export function setupContact(): void {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (statusMsg?.kind === "busy") return;
-    fieldErrors = validate();
+    fieldErrors = validateFields({ name: inputs.name.value, email: inputs.email.value, message: inputs.message.value });
     const first = (Object.keys(fieldErrors) as Field[])[0];
     if (first) {
       statusMsg = { msg: { key: "contact.err.invalid" }, kind: "fail" };
@@ -104,9 +89,7 @@ export function setupContact(): void {
         const code: ApiError = isApiError(data.error) ? data.error : "send_failed";
         if (code === "invalid") {
           for (const f of data.fields ?? []) {
-            if (f === "name") fieldErrors.name = { key: "contact.err.name" };
-            if (f === "email") fieldErrors.email = { key: "contact.err.email" };
-            if (f === "message") fieldErrors.message = { key: "contact.err.message", vars: { min: LIMITS.messageMin } };
+            if (isField(f)) fieldErrors[f] = requiredError(f);
           }
         }
         statusMsg = { msg: { key: `contact.err.${code}` }, kind: "fail" };
@@ -122,41 +105,4 @@ export function setupContact(): void {
   paint();
   onLangChange(paint);
   setupCopyMail();
-}
-
-/** "Copy e-mail" button: copies the address, shows "copied" for a moment. */
-function setupCopyMail(): void {
-  const btn = $<HTMLButtonElement>("#copyMail");
-  const note = $("#copyNote");
-  const address = btn.dataset.copy ?? "";
-  let timer = 0;
-  btn.addEventListener("click", async () => {
-    let ok = true;
-    try {
-      await navigator.clipboard.writeText(address);
-    } catch {
-      // Old browsers or no permission: copy through a temporary off-screen field (the address is never shown on the page)
-      const field = document.createElement("textarea");
-      field.value = address;
-      field.setAttribute("readonly", "");
-      field.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
-      document.body.append(field);
-      field.select();
-      try { ok = document.execCommand("copy"); } catch { ok = false; }
-      field.remove();
-      btn.focus({ preventScroll: true });
-    }
-    if (!ok) return;
-    btn.dataset.i18n = "contact.copied";
-    btn.classList.add("done");
-    note.textContent = t("contact.copied");
-    applyI18n(btn);
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      btn.dataset.i18n = "contact.copy";
-      btn.classList.remove("done");
-      note.textContent = "";
-      applyI18n(btn);
-    }, 1800);
-  });
 }

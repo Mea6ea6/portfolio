@@ -2,7 +2,7 @@
 // spheres and leaves. Each shape moves in a random direction and turns to another one from time
 // to time. Only transforms are animated; there are fewer shapes on phones; with "reduce motion"
 // everything stands still.
-import { reduceMotion } from "./utils";
+import { isSmallScreen, reduceMotion } from "../../core/motion";
 import { setupScenery } from "./scenery";
 
 interface Orb {
@@ -31,7 +31,7 @@ export function setupBackground(): void {
   host.setAttribute("aria-hidden", "true");
   document.body.prepend(host);
 
-  const small = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+  const small = isSmallScreen();
   const count = small ? 3 : 4;
   let w = innerWidth, h = innerHeight;
 

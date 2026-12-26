@@ -13,7 +13,7 @@ for (const k of Object.keys(ru)) if (!known.has(k)) fail(`ru has unknown "${k}"`
 
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-const files = ["index.html", ...walk("src").filter((f) => f.endsWith(".ts") && !f.includes("i18n/") && !f.endsWith("ts/i18n.ts"))];
+const files = ["index.html", ...walk("src").filter((f) => f.endsWith(".ts") && !f.includes("i18n/"))];
 for (const f of files) {
   const text = readFileSync(f, "utf8");
   for (const m of text.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)) {

@@ -1,5 +1,5 @@
 // Sections and blocks fade in one after another while the page is scrolled (IntersectionObserver).
-import { calm } from "./utils";
+import { calm } from "../core/motion";
 
 const observer: IntersectionObserver | null =
   !calm() && "IntersectionObserver" in window

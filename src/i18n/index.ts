@@ -1,8 +1,8 @@
 // Language state, typed lookups and DOM translation. English is the default.
-import { en, type Dict } from "../i18n/en";
-import { ru } from "../i18n/ru";
+import { en, type Dict } from "./en";
+import { ru } from "./ru";
 import type { L, Lang } from "../data/projects";
-import { load, save } from "./utils";
+import { load, save } from "../ts/core/storage";
 
 export type Key = keyof Dict;
 const dicts: Record<Lang, Dict> = { en, ru };

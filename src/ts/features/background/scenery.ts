@@ -2,7 +2,7 @@
 // water waves at the bottom and a dusk-only aurora. The only motion is a slow transform
 // (two windmills, the waves, the aurora); CSS pauses all of it while a popup is open,
 // when the tab is hidden and with "reduce motion". Phones get a simpler version.
-import { reduceMotion } from "./utils";
+import { reduceMotion } from "../../core/motion";
 
 /** Windmill tower (static, drawn inside the far-hills SVG). */
 function tower(x: number, base: number, h: number, extra = ""): string {
