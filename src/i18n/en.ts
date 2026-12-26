@@ -42,7 +42,6 @@ export const en = {
   "about.f4.v": "Remote, freelance, full-time",
   "feat.kicker": "Pet project",
   "feat.details": "Details & screenshots",
-  "feat.live": "Open live",
 
   "projects.title": "Projects",
   "projects.sub": "Pet projects, course work and layout practice. Tap a card for screenshots and links.",
@@ -116,7 +115,6 @@ export const en = {
   "contact.counter": "{n} / {max}",
   "contact.copy": "Copy e-mail",
   "contact.copied": "E-mail copied",
-  "contact.telegram": "Telegram",
   "contact.send": "Send message",
   "contact.sending": "Sending…",
   "contact.success": "Thank you! Your message was sent.",

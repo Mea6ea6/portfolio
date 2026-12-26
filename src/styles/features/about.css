@@ -1,0 +1,28 @@
+/* ===== About: text on the left, a fixed photo in a glass ring on the right (nothing moves) ===== */
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 8px 32px; align-items: start; padding: 28px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
+.about-text h3 { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+.about-text .caption { margin: 4px 0 16px; font-weight: 800; color: var(--accent-dark); }
+:root[data-theme="dark"] .about-text .caption { color: var(--accent); }
+.about-text .lead { font-size: 18px; font-weight: 700; line-height: 1.55; }
+/* The rest of the text runs under the facts and the photo over the full width of the card */
+.about-body { grid-column: 1 / -1; display: grid; gap: 14px; margin-top: 6px; }
+.about-cols { columns: 2; column-gap: 32px; }
+.about-cols p { break-inside: avoid; margin-bottom: 14px; }
+.about-body p { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--text); }
+.about-body p { position: relative; padding-left: 22px; }
+/* small aqua gem as a bullet */
+.about-body p::before { content: ""; position: absolute; left: 0; top: .62em; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(ellipse 40% 30% at 35% 28%, #fff, rgba(255,255,255,0)), linear-gradient(180deg, #55c9ff, #0b86dc); box-shadow: 0 0 0 1px var(--aqua-line), 0 2px 5px var(--aqua-glow); }
+.about-body strong { font-weight: 900; color: var(--accent-dark); }
+:root[data-theme="dark"] .about-body strong, :root[data-theme="dark"] .about-text strong { color: #bfe6ff; }
+.about-text strong { font-weight: 900; color: var(--accent-dark); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.facts div { padding: 8px 12px; border-radius: 14px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--rim); }
+.facts dt { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.facts dd { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.about-side { display: grid; place-items: start center; }
+.ring { width: 100%; max-width: 280px; aspect-ratio: 1; padding: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9);
+  background: radial-gradient(ellipse 30% 16% at 30% 12%, rgba(255,255,255,.95), rgba(255,255,255,0)), radial-gradient(circle at 14% 84%, rgba(255,120,200,.28), rgba(255,120,200,0) 30%), radial-gradient(circle at 88% 20%, rgba(120,255,200,.30), rgba(120,255,200,0) 30%), radial-gradient(circle, rgba(255,255,255,0) 60%, rgba(120,225,255,.4) 82%, rgba(255,255,255,.85) 100%);
+  box-shadow: inset 0 0 20px rgba(255,255,255,.6), 0 0 0 1px var(--rim), 0 12px 28px var(--shadow); }
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; background: var(--chip); }
+@media (max-width: 860px) { .about-cols { columns: 1; } }
+@media (max-width: 760px) { .bio { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .about-side { order: -1; } .ring { max-width: 200px; } .about-body { order: 2; } }

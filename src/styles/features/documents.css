@@ -1,0 +1,3 @@
+/* ===== Documents use the same card component as projects ===== */
+#docList { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; list-style: none; }
+.thumb.doc img { object-position: top; }

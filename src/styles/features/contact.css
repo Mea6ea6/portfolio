@@ -1,0 +1,26 @@
+/* ===== Contact form ===== */
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px; margin: 0 auto; padding: 22px; border-radius: 32px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 30px var(--shadow); }
+.wide { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 900; }
+.field input, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: rgba(255,255,255,.7); color: #0b2a4a; font: 600 15px/1.4 var(--font); resize: vertical; box-shadow: inset 0 2px 5px rgba(10, 90, 160, .18), 0 0 0 1px var(--rim); transition: box-shadow .2s, background-color .2s; }
+:root[data-theme="dark"] .field input, :root[data-theme="dark"] .field textarea { background: rgba(10, 24, 80, .55); color: #eaf4ff; border-color: rgba(190,218,255,.35); }
+.field [aria-invalid="true"] { box-shadow: inset 0 2px 5px rgba(10, 90, 160, .18), 0 0 0 2px #e0483c; }
+.err { font-size: 12px; font-weight: 800; line-height: 1.3; color: #b3261e; }
+:root[data-theme="dark"] .err { color: #ff9d94; }
+.err:empty { display: none; }
+.err::before { content: "! "; font-weight: 900; }
+.count { align-self: flex-end; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.send { display: flex; flex-wrap: wrap; gap: 8px; }
+.send .button:disabled { opacity: .65; cursor: progress; }
+.status { min-height: 1.3em; font-size: 14px; font-weight: 800; line-height: 1.4; }
+.status:empty { display: none; }
+.status[data-kind="ok"] { color: #1f7a2b; }
+:root[data-theme="dark"] .status[data-kind="ok"] { color: #8be89b; }
+.status[data-kind="ok"]::before { content: "✓ "; }
+.status[data-kind="fail"]::before { content: "! "; font-weight: 900; }
+@media (max-width: 600px) { .panel { grid-template-columns: 1fr; padding: 16px; } }
+
+/* Direct contacts live in the form's button row; the address is only copied by the button, never shown */
+.send .button.done { color: var(--on-accent); background: var(--go); }

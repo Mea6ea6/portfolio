@@ -1,0 +1,35 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: #6fc3f4; }
+:root[data-theme="dark"] { background-color: #0a1650; }
+
+body {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+button, .button {
+  font: 800 14px var(--font);
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s, color .2s, rotate .3s, filter .2s;
+}
+
+/* Keyboard focus: clearly visible, in both themes */
+:focus-visible { outline: 3px solid #ffd84a; outline-offset: 3px; box-shadow: 0 0 0 1px var(--accent-dark); }
+dialog :focus-visible { outline-offset: 2px; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 99px; background: var(--aqua); color: #fff; font-weight: 800; text-decoration: none; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.noscript { padding: 16px; text-align: center; }
+
+/* Visible to screen readers only */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

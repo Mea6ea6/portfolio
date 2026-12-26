@@ -42,7 +42,6 @@ export const ru: Dict = {
   "about.f4.v": "Удалённая работа, фриланс, полный день",
   "feat.kicker": "Личный проект",
   "feat.details": "Подробности и скриншоты",
-  "feat.live": "Открыть",
 
   "projects.title": "Проекты",
   "projects.sub": "Личные проекты, учебные работы и практика вёрстки. Нажми на карточку: скриншоты и ссылки внутри.",
@@ -116,7 +115,6 @@ export const ru: Dict = {
   "contact.counter": "{n} / {max}",
   "contact.copy": "Скопировать e-mail",
   "contact.copied": "E-mail скопирован",
-  "contact.telegram": "Telegram",
   "contact.send": "Отправить",
   "contact.sending": "Отправляю…",
   "contact.success": "Спасибо! Сообщение отправлено.",

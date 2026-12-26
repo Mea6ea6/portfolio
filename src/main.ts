@@ -1,13 +1,22 @@
-// Entry point: loads the styles (the order is the cascade order) and starts every module once.
+// Entry point: loads the fonts and styles, then starts every module once.
 import "@fontsource-variable/nunito";
-import "./styles/theme.css";
-import "./styles/base.css";
-import "./styles/header.css";
-import "./styles/cards.css";
-import "./styles/popup.css";
-import "./styles/sections.css";
-import "./styles/effects.css";
-import "./styles/scenery.css";
+// Styles: the order is the cascade order (tokens, base, components, layout, features, effects).
+import "./styles/themes/theme.css";
+import "./styles/base/base.css";
+import "./styles/components/glass.css";
+import "./styles/features/background.css";
+import "./styles/base/motion.css";
+import "./styles/base/scrollbars.css";
+import "./styles/layout/header.css";
+import "./styles/components/cards.css";
+import "./styles/components/popup.css";
+import "./styles/features/about.css";
+import "./styles/features/timeline.css";
+import "./styles/features/documents.css";
+import "./styles/features/skills.css";
+import "./styles/features/contact.css";
+import "./styles/components/effects.css";
+import "./styles/features/scenery.css";
 
 import { setupBackground } from "./ts/features/background/background";
 import { reveal } from "./ts/ui/reveal";

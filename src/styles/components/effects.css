@@ -1,6 +1,6 @@
 /* ===== Hover: things lift and grow a little (no white veil, no brightening: text contrast stays) ===== */
 @media (hover: hover) {
-  .card, .skill { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .card, .skill { transition: transform .35s var(--ease-out); }
   .card:hover, .skill:hover { transform: translateY(-3px) scale(1.015); }
   /* the timeline card only lifts (no veil over the text, no scale): text stays crisp and the branch stub stays attached */
   .tree .leaf:hover { transform: translateY(-3px); box-shadow: var(--glow), 0 0 0 1px var(--rim), 0 12px 22px var(--shadow); }
@@ -24,7 +24,7 @@
 /* ===== Press: buttons sink, then spring back (transform, opacity and box-shadow only) ===== */
 /* The release uses an overshooting curve; the press itself is almost instant */
 button, .button, .card, .skill, #nav a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.button, .x, .round, .stage .nav, #nav a, #filters button { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s, background-color .2s, color .2s, opacity .2s; }
+.button, .x, .round, .stage .nav, #nav a, #filters button { transition: transform .4s var(--ease-spring), box-shadow .2s, background-color .2s, color .2s, opacity .2s; }
 .button:active, .x:active, .round:active, .stage .nav:active, #nav a:active, #filters button:active, .card:active, .skill:active { transition-duration: .06s; }
 
 /* Secondary glass buttons: pushed in, the white top gloss is gone */

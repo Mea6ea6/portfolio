@@ -1,0 +1,9 @@
+/* ===== Scrollbars in the Frutiger Aero look: a slim glass track and an aqua gel thumb ===== */
+/* (Chromium and Safari use ::-webkit-scrollbar; Chrome ignores it when scrollbar-width is set, so Firefox gets its own rule below) */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { border-radius: 99px; background: var(--sb-track); box-shadow: inset 0 0 0 1px var(--sb-edge); }
+::-webkit-scrollbar-thumb { min-height: 48px; min-width: 48px; border: 3px solid transparent; border-radius: 99px; background: var(--sb-thumb) padding-box; box-shadow: inset 0 0 0 1px var(--sb-line), inset 0 2px 0 rgba(255,255,255,.55); }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-h) padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-a) padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: auto; scrollbar-color: var(--sb-color); } }

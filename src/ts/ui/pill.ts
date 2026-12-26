@@ -5,7 +5,6 @@ export interface Pill {
   select(index: number, animate?: boolean): void;
   /** No item is active (the reader is above the first section). */
   clear(): void;
-  items: HTMLElement[];
   refresh(): void;
 }
 
@@ -80,5 +79,5 @@ export function setupPill(
   window.addEventListener("resize", refresh);
   document.fonts.ready.then(refresh);
   refresh();
-  return { select, clear, items, refresh };
+  return { select, clear, refresh };
 }

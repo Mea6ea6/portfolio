@@ -62,31 +62,47 @@ A single-page personal portfolio: a featured project (Lectern), 22 other project
 - Vercel (static hosting + one serverless function), Resend REST API
 - `simple-icons` for skill icons (only the used ones are bundled)
 
-## Project structure
+## Architecture
 ```
 index.html              page skeleton, meta tags, theme bootstrap script
 api/contact.ts          Vercel function: validation, rate limit, Resend
-public/                 favicon, photo, og.png, city.svg, city-dusk.svg, resume and certificates (PDF)
+public/                 favicon, photo, og.png, city and wave SVGs, resume and certificates (PDF)
   docs/<doc>/<n>.webp   every PDF page as an image for the document popup
   projects/<id>/        optimised screenshots (webp) + thumb.webp per project
 src/
-  main.ts               entry point
-  config.ts             site URL, contact limits
-  i18n/en.ts, ru.ts     typed dictionaries (en defines the keys)
-  data/projects.ts      all projects (texts in EN and RU), featured project
-  data/shots.ts         screenshot list and sizes (generated)
-  data/docPages.ts      page image sizes of the documents (generated)
-  data/skills.ts        skills and icons
-  ts/                   i18n, theme, dialog (popup flight), tilt, pill (moving highlight),
-                        projects, projectPopup, nav, about, contact, dates, utils
-  styles/               theme, base, header, cards, popup, sections, effects
+  main.ts               entry point: loads fonts and styles (in cascade order), starts each module once
+  config.ts             contact endpoint and form limits
+  i18n/                 en.ts (defines the keys), ru.ts (same keys, checked), index.ts (runtime: t, plural, language state)
+  data/                 projects.ts (EN/RU texts), shots.ts and docPages.ts (generated), skills.ts
+  ts/
+    core/               dom ($, esc, rich), motion (reduced motion, small-screen query), storage, dates
+    ui/                 dialog (popup flight), tilt, pill (moving highlight), reveal (appear on scroll),
+                        theme, langButton, ripple
+    features/
+      nav/              section pill with scroll-spy
+      projects/         projects (filters, cards, featured block), popup (gallery for projects and documents)
+      about/, hero/, timeline/, documents/, skills/   renderers for the data-driven blocks
+      contact/          contact (form + submit), validate, copyMail
+      background/       background (sky shapes), scenery (far hills, waves, aurora)
+  styles/
+    themes/             theme.css: tokens for light and dusk
+    base/               base, motion (reveal, popup pause), scrollbars
+    components/         glass (surfaces, buttons, headings), cards, popup, effects (hover, press)
+    layout/             header (hero, nav pill, filters bar)
+    features/           background, scenery, about, timeline, documents, skills, contact
 scripts/
   check-i18n.ts         dictionary / markup / screenshot-caption consistency (runs in build)
   test-api.ts           tests for api/contact.ts with a fake Resend
-  e2e.py                Playwright check of the built site (EN/RU, popups, form, overflow)
-docs/screenshots/       images used in this README
-vercel.json             framework vite, output dist, security headers
+  e2e.py                Playwright check of the built site (EN/RU, popups, form, overflow, budgets)
+docs/                   screenshots used in this README and CODE_REVIEW.md
+vercel.json             framework vite, output dir, security headers
 ```
+
+**Rules of thumb.** `core` knows nothing about features; `ui` holds reusable behaviours; each feature folder exports a `setupX()` (or `renderX()` for data-driven blocks) that `main.ts` or `about.ts` calls. Features may import `core`, `ui`, `i18n` and `data`, never each other except `documents` using the projects popup. CSS files are imported in `main.ts` in cascade order; shared values (font, easing, colours) are variables in `themes/theme.css`.
+
+**How i18n works.** All visible text lives in `src/i18n/en.ts` (the key list) and `ru.ts` (same keys; the build fails if they differ). Static markup uses `data-i18n="key"` (text) or `data-i18n-attr="attr:key"`. Code that builds DOM calls `t("key", { vars })`, `plural("unit.exp", n)` or `loc({ en, ru })` for project texts, and re-renders on `onLangChange`. Wrap a phrase in `**double stars**` inside About texts to make it bold.
+
+**How to add a project.** Add an entry to `projects` in `src/data/projects.ts` (EN and RU text, stack, links). Put screenshots in `public/projects/<id>/` (plus `thumb.webp`) and list them in `src/data/shots.ts`; add a `shot.<name>` caption to both dictionaries. `npm run build` checks the rest.
 
 ## Getting started
 ```bash
